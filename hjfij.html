@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHY — Drop 001</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink: #f472b6;
+  --pink-deep: #db2777;
+  --pink-soft: #fce7f3;
+  --pink-glow: rgba(244,114,182,0.15);
+  --dark: #0a0a0d;
+  --dark2: #0f0f14;
+  --dark3: #141420;
+  --dark4: #1a1a28;
+  --border: rgba(244,114,182,0.12);
+  --text: #f0e6ef;
+  --muted: #6b5f6e;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+::selection{background:var(--pink-deep);color:#fff}
+
+body{
+  background:var(--dark);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* CUSTOM CURSOR */
+#cursor{
+  width:12px;height:12px;
+  background:var(--pink);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;
+  z-index:9999;
+  transition:transform 0.15s ease, background 0.2s;
+  mix-blend-mode:difference;
+}
+#cursor-ring{
+  width:36px;height:36px;
+  border:1px solid var(--pink);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;
+  z-index:9998;
+  transition:transform 0.35s ease, width 0.3s, height 0.3s, opacity 0.3s;
+  opacity:0.5;
+}
+body:hover #cursor{opacity:1}
+
+/* NOISE TEXTURE */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:0.4;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 48px;
+  backdrop-filter:blur(20px);
+  background:rgba(10,10,13,0.7);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:32px;letter-spacing:6px;
+  background:linear-gradient(135deg,#fff 0%,var(--pink) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{
+  font-size:10px;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;
+  transition:color 0.3s;
+}
+.nav-links a:hover{color:var(--pink)}
+.nav-right{display:flex;gap:20px;align-items:center}
+.nav-icon{
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);font-size:14px;cursor:pointer;
+  transition:all 0.3s;
+}
+.nav-icon:hover{border-color:var(--pink);color:var(--pink);box-shadow:0 0 16px var(--pink-glow)}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  padding-top:80px;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 50%, rgba(219,39,119,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(244,114,182,0.05) 0%, transparent 60%),
+    var(--dark);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(244,114,182,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(244,114,182,0.03) 1px,transparent 1px);
+  background-size:80px 80px;
+}
+.hero-content{
+  position:relative;z-index:2;
+  text-align:center;
+  max-width:800px;
+  padding:0 24px;
+}
+.hero-eyebrow{
+  font-size:9px;letter-spacing:5px;text-transform:uppercase;
+  color:var(--pink);margin-bottom:24px;
+  display:flex;align-items:center;gap:12px;justify-content:center;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{
+  content:'';width:40px;height:1px;background:var(--pink);opacity:0.4;
+}
+.hero-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(72px,12vw,140px);
+  line-height:0.9;
+  letter-spacing:4px;
+  margin-bottom:16px;
+}
+.hero-title .line1{
+  display:block;
+  background:linear-gradient(135deg,#fff 30%,var(--pink) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-title .line2{
+  display:block;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(244,114,182,0.4);
+  font-style:normal;
+}
+.hero-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:20px;font-weight:300;
+  color:var(--muted);margin-bottom:48px;letter-spacing:1px;
+}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:12px;
+  background:linear-gradient(135deg,var(--pink-deep),var(--pink));
+  color:#fff;font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  font-weight:500;padding:16px 40px;text-decoration:none;
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+  transition:all 0.3s;
+}
+.hero-cta:hover{
+  box-shadow:0 0 40px rgba(244,114,182,0.4);
+  transform:translateY(-2px);
+}
+
+/* MARQUEE */
+.marquee-wrap{
+  background:var(--pink-deep);
+  padding:12px 0;overflow:hidden;
+  border-top:1px solid rgba(255,255,255,0.1);
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+.marquee-track{
+  display:flex;gap:40px;
+  animation:marquee 20s linear infinite;
+  white-space:nowrap;
+}
+.marquee-item{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:14px;letter-spacing:4px;color:#fff;
+  display:flex;align-items:center;gap:16px;flex-shrink:0;
+}
+.marquee-dot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,0.4)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* DROP SECTION */
+.drop-section{
+  padding:120px 48px;
+  position:relative;
+}
+.section-header{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:64px;
+}
+.section-title-wrap{}
+.section-label{
+  font-size:9px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--pink);margin-bottom:8px;
+}
+.section-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:56px;letter-spacing:3px;
+  line-height:1;
+}
+.section-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:16px;
+  color:var(--muted);margin-top:6px;
+}
+.view-all{
+  font-size:9px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;
+  border-bottom:1px solid var(--border);
+  padding-bottom:4px;
+  transition:all 0.3s;
+}
+.view-all:hover{color:var(--pink);border-color:var(--pink)}
+
+/* PRODUCT GRID */
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:2px;
+}
+
+/* PRODUCT CARD */
+.product-card{
+  position:relative;
+  background:var(--dark2);
+  overflow:hidden;
+  cursor:pointer;
+  group:true;
+}
+.product-card::before{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 60%,rgba(244,114,182,0.06) 100%);
+  z-index:1;pointer-events:none;
+  opacity:0;transition:opacity 0.4s;
+}
+.product-card:hover::before{opacity:1}
+
+/* Product image area */
+.card-img-wrap{
+  aspect-ratio:3/4;
+  position:relative;
+  overflow:hidden;
+  background:var(--dark3);
+}
+
+/* BASE product image (just the clothing) */
+.card-img-base{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity 0.5s ease, transform 0.6s ease;
+}
+.card-img-base svg{
+  width:70%;height:70%;
+  filter:drop-shadow(0 20px 40px rgba(0,0,0,0.8));
+  transition:transform 0.6s ease;
+}
+.product-card:hover .card-img-base{
+  opacity:0;
+  transform:scale(1.05);
+}
+
+/* HOVER model image */
+.card-img-model{
+  position:absolute;inset:0;
+  display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;
+  transition:opacity 0.5s ease;
+  overflow:hidden;
+}
+.product-card:hover .card-img-model{opacity:1}
+
+.card-img-model svg{
+  width:100%;
+  transition:transform 0.6s ease;
+  transform:translateY(10px);
+}
+.product-card:hover .card-img-model svg{transform:translateY(0)}
+
+/* Pink glow on hover */
+.card-glow{
+  position:absolute;bottom:-60px;left:50%;transform:translateX(-50%);
+  width:120px;height:120px;
+  background:radial-gradient(circle,rgba(244,114,182,0.3) 0%,transparent 70%);
+  opacity:0;transition:opacity 0.4s, bottom 0.4s;
+  pointer-events:none;
+}
+.product-card:hover .card-glow{opacity:1;bottom:-20px}
+
+/* NEW badge */
+.badge-new{
+  position:absolute;top:16px;left:16px;z-index:3;
+  background:var(--pink-deep);
+  color:#fff;font-size:8px;letter-spacing:2px;text-transform:uppercase;
+  padding:4px 10px;
+  font-weight:500;
+}
+.badge-sale{
+  position:absolute;top:16px;left:16px;z-index:3;
+  background:transparent;border:1px solid var(--pink);
+  color:var(--pink);font-size:8px;letter-spacing:2px;text-transform:uppercase;
+  padding:4px 10px;font-weight:500;
+}
+
+/* QUICK ADD button */
+.quick-add{
+  position:absolute;bottom:16px;left:16px;right:16px;z-index:3;
+  background:rgba(10,10,13,0.85);
+  backdrop-filter:blur(10px);
+  border:1px solid var(--border);
+  color:var(--pink);
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  font-weight:500;padding:12px;text-align:center;
+  cursor:pointer;font-family:'DM Sans',sans-serif;
+  transform:translateY(20px);opacity:0;
+  transition:all 0.3s;
+}
+.product-card:hover .quick-add{transform:translateY(0);opacity:1}
+.quick-add:hover{background:var(--pink-deep);color:#fff;border-color:var(--pink-deep)}
+
+/* Card info */
+.card-info{
+  padding:16px 16px 20px;
+  position:relative;z-index:2;
+  background:var(--dark2);
+  border-top:1px solid var(--border);
+}
+.card-category{
+  font-size:8px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:4px;
+}
+.card-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;font-weight:400;
+  color:var(--text);margin-bottom:8px;
+  transition:color 0.3s;
+}
+.product-card:hover .card-name{color:var(--pink)}
+.card-bottom{display:flex;align-items:center;justify-content:space-between}
+.card-price{
+  font-size:14px;font-weight:500;color:var(--text);
+}
+.card-price .old{
+  font-size:11px;color:var(--muted);text-decoration:line-through;margin-right:6px;
+}
+.card-sizes{display:flex;gap:4px}
+.size-dot{
+  width:20px;height:20px;border-radius:50%;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:7px;color:var(--muted);letter-spacing:0;
+  transition:all 0.2s;
+}
+.size-dot:hover{border-color:var(--pink);color:var(--pink)}
+
+/* FEATURED BANNER */
+.featured-banner{
+  margin:2px 0;
+  background:var(--dark3);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:80px 48px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:center;
+  position:relative;overflow:hidden;
+}
+.featured-banner::before{
+  content:'';
+  position:absolute;right:-100px;top:-100px;
+  width:400px;height:400px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(244,114,182,0.08) 0%,transparent 70%);
+}
+.featured-text{}
+.featured-label{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--pink);margin-bottom:16px}
+.featured-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:72px;line-height:0.9;letter-spacing:2px;
+  margin-bottom:20px;
+}
+.featured-title em{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:48px;
+  color:var(--pink);display:block;
+  font-weight:300;letter-spacing:3px;
+}
+.featured-desc{
+  font-size:13px;line-height:1.9;color:var(--muted);
+  max-width:360px;margin-bottom:32px;font-weight:300;
+}
+.featured-stats{display:flex;gap:32px;margin-bottom:36px}
+.fstat{}
+.fstat-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:36px;color:var(--pink);line-height:1;
+}
+.fstat-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:2px}
+
+.featured-visual{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.featured-circle{
+  width:360px;height:360px;border-radius:50%;
+  background:var(--dark4);
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+.featured-circle::before{
+  content:'';
+  position:absolute;inset:0;
+  background:radial-gradient(circle at 30% 30%,rgba(244,114,182,0.1) 0%,transparent 60%);
+}
+.featured-model-svg{width:280px}
+
+/* CATEGORIES */
+.categories-section{padding:100px 48px}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.cat-card{
+  position:relative;overflow:hidden;
+  aspect-ratio:3/4;
+  background:var(--dark3);cursor:pointer;
+}
+.cat-card-bg{
+  position:absolute;inset:0;
+  transition:transform 0.6s ease;
+}
+.cat-card:hover .cat-card-bg{transform:scale(1.05)}
+.cat-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(0deg,rgba(10,10,13,0.9) 0%,rgba(10,10,13,0.2) 60%,transparent 100%);
+}
+.cat-content{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:32px;
+}
+.cat-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--pink);margin-bottom:6px}
+.cat-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:42px;letter-spacing:2px;line-height:1;margin-bottom:12px;
+}
+.cat-count{font-size:11px;color:var(--muted);letter-spacing:1px}
+.cat-arrow{
+  position:absolute;top:24px;right:24px;
+  width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);font-size:14px;
+  transform:translate(-6px,6px);opacity:0;
+  transition:all 0.4s;
+}
+.cat-card:hover .cat-arrow{transform:translate(0,0);opacity:1;border-color:var(--pink);color:var(--pink)}
+
+/* NEWSLETTER */
+.newsletter{
+  padding:80px 48px;
+  background:var(--dark2);
+  border-top:1px solid var(--border);
+  text-align:center;
+}
+.nl-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:52px;letter-spacing:3px;margin-bottom:8px;
+}
+.nl-sub{font-size:13px;color:var(--muted);margin-bottom:36px;font-weight:300}
+.nl-form{display:flex;gap:0;max-width:480px;margin:0 auto}
+.nl-input{
+  flex:1;background:var(--dark3);
+  border:1px solid var(--border);border-right:none;
+  color:var(--text);font-size:12px;letter-spacing:1px;
+  padding:14px 20px;outline:none;font-family:'DM Sans',sans-serif;
+  transition:border-color 0.3s;
+}
+.nl-input:focus{border-color:var(--pink)}
+.nl-input::placeholder{color:var(--muted)}
+.nl-btn{
+  background:var(--pink-deep);color:#fff;border:none;
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  font-weight:500;padding:14px 28px;cursor:pointer;
+  font-family:'DM Sans',sans-serif;transition:background 0.3s;
+}
+.nl-btn:hover{background:var(--pink)}
+
+/* FOOTER */
+footer{
+  padding:60px 48px 30px;
+  border-top:1px solid var(--border);
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;
+}
+.footer-brand-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:28px;letter-spacing:5px;
+  background:linear-gradient(135deg,#fff,var(--pink));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:12px;
+}
+.footer-desc{font-size:12px;color:var(--muted);line-height:1.8;font-weight:300;max-width:240px}
+.footer-col-title{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--pink);margin-bottom:18px}
+.footer-links{list-style:none}
+.footer-links li{margin-bottom:10px}
+.footer-links a{font-size:12px;color:var(--muted);text-decoration:none;letter-spacing:0.5px;transition:color 0.3s}
+.footer-links a:hover{color:var(--text)}
+.footer-bottom{
+  grid-column:1/-1;
+  padding-top:24px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:10px;color:var(--muted);letter-spacing:1px;
+}
+.socials{display:flex;gap:12px}
+.social-btn{
+  width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);font-size:12px;cursor:pointer;
+  transition:all 0.3s;text-decoration:none;
+}
+.social-btn:hover{border-color:var(--pink);color:var(--pink);box-shadow:0 0 12px var(--pink-glow)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.hero-content{animation:fadeUp 1s ease both}
+.hero-eyebrow{animation:fadeUp 1s 0.1s ease both}
+.hero-sub{animation:fadeUp 1s 0.3s ease both}
+.hero-cta{animation:fadeUp 1s 0.5s ease both}
+
+/* Pink line decoration */
+.pink-line{
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--pink),transparent);
+  margin:0;opacity:0.3;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--dark)}
+::-webkit-scrollbar-thumb{background:var(--pink-deep);border-radius:2px}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Collections</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Drop 001 — Now Live</div>
+    <h1 class="hero-title">
+      <span class="line1">KHY</span>
+      <span class="line2">brand</span>
+    </h1>
+    <p class="hero-sub">Effortlessly bold. Luxuriously minimal.</p>
+    <a href="#collection" class="hero-cta">Shop the Drop ↗</a>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-dot"></span>FAUX LEATHER</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>BASE LAYERS</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>DROP 001</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>LIMITED EDITION</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>FREE SHIPPING</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>FAUX LEATHER</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>BASE LAYERS</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>DROP 001</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>LIMITED EDITION</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>FREE SHIPPING</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>FAUX LEATHER</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>BASE LAYERS</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>DROP 001</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>LIMITED EDITION</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>FREE SHIPPING</div>
+  </div>
+</div>
+
+<!-- COLLECTION -->
+<section class="drop-section" id="collection">
+  <div class="section-header">
+    <div class="section-title-wrap">
+      <h2 class="section-title">THE COLLECTION</h2>
+      <p class="section-sub">Hover to see how it looks on</p>
+    </div>
+    <a href="#" class="view-all">View All Pieces →</a>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- CARD 1: Open Back Top -->
+    <div class="product-card" onclick="addToCart('Open Back Top','$68')">
+      <div class="badge-new">New</div>
+      <div class="card-img-wrap">
+        <!-- Default: just the clothing -->
+        <div class="card-img-base">
+          <jpg viewBox="0 0 200 260" fill="none" xmlns="jacket.jpn.jpg">
+            <defs>
+              <linearGradient id="g1a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1e2e"/><stop offset="100%" stop-color="#0d0d18"/></linearGradient>
+            </defs>
+            <path d="M60 50 Q55 70 55 110 Q55 140 100 148 Q145 140 145 110 Q145 70 140 50 Q120 60 100 62 Q80 60 60 50Z" fill="url(#g1a)" stroke="#2a2a40" stroke-width="1"/>
+            <path d="M60 50 Q40 38 30 30 L46 16 Q58 30 68 44Z" fill="#18182a" stroke="#2a2a40" stroke-width="0.5"/>
+            <path d="M140 50 Q160 38 170 30 L154 16 Q142 30 132 44Z" fill="#18182a" stroke="#2a2a40" stroke-width="0.5"/>
+            <line x1="100" y1="58" x2="100" y2="146" stroke="#2a2a40" stroke-width="1.5"/>
+            <rect x="96" y="52" width="8" height="6" rx="2" fill="#333"/>
+            <path d="M60 50 Q80 62 100 64 Q120 62 140 50" stroke="#2a2a40" stroke-width="0.8" fill="none" stroke-dasharray="3,3"/>
+          </svg>
+        </div>
+        <!-- Hover: model wearing it -->
+        <div class="card-img-model">
+          <svg viewBox="0 0 300 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="skinM1" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#c8956c"/><stop offset="100%" stop-color="#a0683a"/></radialGradient>
+              <linearGradient id="topM1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1e2e"/><stop offset="100%" stop-color="#0d0d18"/></linearGradient>
+              <radialGradient id="hairM1" cx="50%" cy="0%" r="100%"><stop offset="0%" stop-color="#1a1008"/><stop offset="100%" stop-color="#080604"/></radialGradient>
+              <radialGradient id="glow1" cx="50%" cy="100%" r="50%"><stop offset="0%" stop-color="rgba(244,114,182,0.3)"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+            </defs>
+            <!-- glow under feet -->
+            <ellipse cx="150" cy="512" rx="60" ry="10" fill="url(#glow1)"/>
+            <!-- legs with tight pants -->
+            <path d="M112 310 Q108 360 106 400 Q104 440 106 480 Q108 500 118 500 Q128 500 130 480 Q132 440 132 400 Q134 360 132 310Z" fill="#111118"/>
+            <path d="M168 310 Q172 360 174 400 Q176 440 174 480 Q172 500 162 500 Q152 500 150 480 Q148 440 148 400 Q146 360 148 310Z" fill="#111118"/>
+            <!-- shine on legs -->
+            <path d="M112 330 Q116 370 116 410 Q118 370 118 330Z" fill="#1e1e2e" opacity="0.6"/>
+            <path d="M168 330 Q164 370 164 410 Q162 370 162 330Z" fill="#1e1e2e" opacity="0.6"/>
+            <!-- boots -->
+            <path d="M106 478 Q102 490 100 500 Q100 510 114 512 Q126 512 130 504 Q132 496 130 480Z" fill="#0a0a10"/>
+            <path d="M150 478 Q150 496 152 504 Q156 512 168 512 Q182 512 182 500 Q180 490 174 478Z" fill="#0a0a10"/>
+            <!-- hips -->
+            <path d="M104 230 Q100 270 102 310 Q114 318 150 320 Q186 318 198 310 Q200 270 196 230Z" fill="#0f0f18"/>
+            <!-- body torso -->
+            <path d="M108 140 Q100 165 102 200 Q104 220 108 232 Q126 240 150 242 Q174 240 192 232 Q196 220 198 200 Q200 165 192 140 Q172 128 150 126 Q128 128 108 140Z" fill="url(#topM1)"/>
+            <!-- open back detail (zipper line) -->
+            <line x1="150" y1="130" x2="150" y2="238" stroke="#2a2a40" stroke-width="2"/>
+            <rect x="146" y="128" width="8" height="6" rx="1.5" fill="#333"/>
+            <!-- halter straps -->
+            <path d="M130 126 Q134 110 138 106" stroke="#1e1e2e" stroke-width="6" stroke-linecap="round"/>
+            <path d="M170 126 Q166 110 162 106" stroke="#1e1e2e" stroke-width="6" stroke-linecap="round"/>
+            <!-- left arm (skin visible - open back) -->
+            <path d="M108 142 Q88 158 80 196 Q76 216 78 234 Q82 244 90 240 Q98 236 100 222 Q104 198 108 172 Q112 156 114 144Z" fill="url(#skinM1)"/>
+            <path d="M78 234 Q74 256 76 276 Q78 286 84 284 Q90 282 92 272 Q92 252 90 240Z" fill="url(#skinM1)"/>
+            <ellipse cx="82" cy="286" rx="10" ry="12" fill="url(#skinM1)"/>
+            <!-- right arm -->
+            <path d="M192 142 Q212 158 220 196 Q224 216 222 234 Q218 244 210 240 Q202 236 200 222 Q196 198 192 172 Q188 156 186 144Z" fill="url(#skinM1)"/>
+            <path d="M222 234 Q226 256 224 276 Q222 286 216 284 Q210 282 208 272 Q208 252 210 240Z" fill="url(#skinM1)"/>
+            <ellipse cx="218" cy="286" rx="10" ry="12" fill="url(#skinM1)"/>
+            <!-- neck -->
+            <path d="M138 118 Q136 130 136 138 Q143 142 150 142 Q157 142 164 138 Q164 130 162 118Z" fill="url(#skinM1)"/>
+            <!-- head -->
+            <ellipse cx="150" cy="90" rx="36" ry="40" fill="url(#skinM1)"/>
+            <!-- hair -->
+            <path d="M114 80 Q112 56 126 44 Q136 34 150 33 Q164 34 174 44 Q188 56 186 80 Q194 62 190 46 Q180 18 150 16 Q120 18 110 46 Q106 62 114 80Z" fill="url(#hairM1)"/>
+            <path d="M114 80 Q104 104 102 132 Q106 126 108 112 Q112 96 116 82Z" fill="url(#hairM1)"/>
+            <path d="M186 80 Q196 104 198 132 Q194 126 192 112 Q188 96 184 82Z" fill="url(#hairM1)"/>
+            <!-- face -->
+            <path d="M133 84 Q139 80 145 82" stroke="#3d2810" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M155 82 Q161 80 167 84" stroke="#3d2810" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <ellipse cx="140" cy="91" rx="7" ry="5" fill="#0d0806"/>
+            <ellipse cx="160" cy="91" rx="7" ry="5" fill="#0d0806"/>
+            <circle cx="140" cy="91" r="4" fill="#080604"/>
+            <circle cx="160" cy="91" r="4" fill="#080604"/>
+            <circle cx="142" cy="89" r="1.5" fill="#fff" opacity=".8"/>
+            <circle cx="162" cy="89" r="1.5" fill="#fff" opacity=".8"/>
+            <path d="M145 100 Q150 108 155 100" stroke="#9a6040" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <path d="M141 112 Q147 108 150 109 Q153 108 159 112 Q153 118 150 119 Q147 118 141 112Z" fill="#c0504a"/>
+            <!-- pink glow atmosphere -->
+            <ellipse cx="150" cy="300" rx="80" ry="100" fill="rgba(244,114,182,0.03)"/>
+          </svg>
+        </div>
+        <div class="card-glow"></div>
+        <button class="quick-add" onclick="event.stopPropagation();addToCart('Open Back Top','$68')">+ Quick Add</button>
+      </div>
+      <div class="card-info">
+        <div class="card-category">Tops</div>
+        <div class="card-name">Open Back Faux Leather Top</div>
+        <div class="card-bottom">
+          <div class="card-price">$68</div>
+          <div class="card-sizes">
+            <div class="size-dot">XS</div>
+            <div class="size-dot">S</div>
+            <div class="size-dot">M</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2: Flared Pants -->
+    <div class="product-card" onclick="addToCart('Flared Pants','$128')">
+      <div class="card-img-wrap">
+        <div class="card-img-base">
+          <svg viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="g2a" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a1a28"/><stop offset="100%" stop-color="#0c0c18"/></linearGradient></defs>
+            <path d="M52 30 Q48 60 44 100 Q38 150 32 210 Q28 250 34 270 L72 270 Q76 240 80 210 Q86 180 90 150 Q94 180 100 210 Q106 180 110 150 Q114 180 118 210 Q122 240 126 270 L164 270 Q170 250 166 210 Q160 150 154 100 Q150 60 146 30 Q128 40 100 42 Q72 40 52 30Z" fill="url(#g2a)" stroke="#222236" stroke-width="0.8"/>
+            <!-- shine streaks -->
+            <path d="M36 80 Q40 140 42 190 Q46 140 46 80Z" fill="#2a2a3e" opacity="0.5"/>
+            <path d="M158 80 Q154 140 152 190 Q148 140 148 80Z" fill="#2a2a3e" opacity="0.5"/>
+            <!-- waistband -->
+            <path d="M52 30 Q76 44 100 46 Q124 44 146 30 Q144 22 100 20 Q56 22 52 30Z" fill="#16162a"/>
+            <line x1="100" y1="46" x2="100" y2="268" stroke="#2a2a3e" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="card-img-model">
+          <svg viewBox="0 0 300 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="skinM2" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#c8956c"/><stop offset="100%" stop-color="#a0683a"/></radialGradient>
+              <linearGradient id="pantsM2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a1a28"/><stop offset="100%" stop-color="#0c0c18"/></linearGradient>
+              <radialGradient id="hairM2" cx="50%" cy="0%" r="100%"><stop offset="0%" stop-color="#1a1008"/><stop offset="100%" stop-color="#080604"/></radialGradient>
+              <radialGradient id="glow2" cx="50%" cy="100%" r="50%"><stop offset="0%" stop-color="rgba(244,114,182,0.3)"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+            </defs>
+            <ellipse cx="150" cy="514" rx="70" ry="10" fill="url(#glow2)"/>
+            <!-- FLARED PANTS -->
+            <path d="M104 260 Q98 310 90 370 Q80 420 72 480 Q70 498 84 504 Q96 508 106 498 Q112 480 116 460 Q122 430 128 400 Q134 430 140 460 Q144 480 148 498 Q158 508 172 504 Q186 498 184 480 Q176 420 164 370 Q156 310 150 260Z" fill="url(#pantsM2)"/>
+            <!-- flare shine -->
+            <path d="M80 380 Q84 420 76 470 Q80 420 86 380Z" fill="#2a2a3e" opacity="0.6"/>
+            <path d="M178 380 Q174 420 180 470 Q176 420 170 380Z" fill="#2a2a3e" opacity="0.6"/>
+            <!-- seam lines -->
+            <line x1="127" y1="262" x2="118" y2="502" stroke="#222236" stroke-width="1"/>
+            <line x1="133" y1="262" x2="142" y2="502" stroke="#222236" stroke-width="1"/>
+            <!-- waistband -->
+            <path d="M104 260 Q127 272 150 272 Q127 260 104 260Z" fill="#14142a"/>
+            <!-- crop top -->
+            <path d="M108 162 Q104 180 104 205 Q104 225 108 242 Q124 250 150 252 Q176 250 192 242 Q196 225 196 205 Q196 180 192 162 Q174 150 150 148 Q126 150 108 162Z" fill="#111118" stroke="#1e1e2e" stroke-width="0.8"/>
+            <line x1="150" y1="150" x2="150" y2="250" stroke="#1e1e2e" stroke-width="1.5"/>
+            <!-- arms skin -->
+            <path d="M108 164 Q88 180 80 216 Q76 236 78 252 Q82 262 90 258 Q98 254 100 240 Q104 216 108 192Z" fill="url(#skinM2)"/>
+            <path d="M78 252 Q74 270 76 288 Q78 296 84 294 Q90 292 90 282 Q90 264 90 258Z" fill="url(#skinM2)"/>
+            <ellipse cx="82" cy="296" rx="10" ry="11" fill="url(#skinM2)"/>
+            <path d="M192 164 Q212 180 220 216 Q224 236 222 252 Q218 262 210 258 Q202 254 200 240 Q196 216 192 192Z" fill="url(#skinM2)"/>
+            <path d="M222 252 Q226 270 224 288 Q222 296 216 294 Q210 292 210 282 Q210 264 210 258Z" fill="url(#skinM2)"/>
+            <ellipse cx="218" cy="296" rx="10" ry="11" fill="url(#skinM2)"/>
+            <!-- neck -->
+            <path d="M138 138 Q136 150 136 158 Q143 162 150 162 Q157 162 164 158 Q164 150 162 138Z" fill="url(#skinM2)"/>
+            <!-- head -->
+            <ellipse cx="150" cy="100" rx="36" ry="40" fill="url(#skinM2)"/>
+            <!-- hair -->
+            <path d="M114 90 Q112 66 126 54 Q136 44 150 43 Q164 44 174 54 Q188 66 186 90 Q194 72 190 56 Q180 28 150 26 Q120 28 110 56 Q106 72 114 90Z" fill="url(#hairM2)"/>
+            <path d="M114 90 Q106 110 104 136 Q108 128 110 114 Q113 100 116 92Z" fill="url(#hairM2)"/>
+            <path d="M186 90 Q194 110 196 136 Q192 128 190 114 Q187 100 184 92Z" fill="url(#hairM2)"/>
+            <!-- face -->
+            <path d="M133 94 Q139 90 145 92" stroke="#3d2810" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M155 92 Q161 90 167 94" stroke="#3d2810" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <ellipse cx="140" cy="101" rx="7" ry="5" fill="#0d0806"/>
+            <ellipse cx="160" cy="101" rx="7" ry="5" fill="#0d0806"/>
+            <circle cx="140" cy="101" r="4" fill="#080604"/>
+            <circle cx="160" cy="101" r="4" fill="#080604"/>
+            <circle cx="142" cy="99" r="1.5" fill="#fff" opacity=".8"/>
+            <circle cx="162" cy="99" r="1.5" fill="#fff" opacity=".8"/>
+            <path d="M145 110 Q150 118 155 110" stroke="#9a6040" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <path d="M141 122 Q147 118 150 119 Q153 118 159 122 Q153 128 150 129 Q147 128 141 122Z" fill="#c0504a"/>
+            <ellipse cx="150" cy="300" rx="80" ry="90" fill="rgba(244,114,182,0.04)"/>
+          </svg>
+        </div>
+        <div class="card-glow"></div>
+        <button class="quick-add" onclick="event.stopPropagation();addToCart('Flared Pants','$128')">+ Quick Add</button>
+      </div>
+      <div class="card-info">
+        <div class="card-category">Bottoms</div>
+        <div class="card-name">High-Rise Flared Faux Leather Pants</div>
+        <div class="card-bottom">
+          <div class="card-price">$128</div>
+          <div class="card-sizes">
+            <div class="size-dot">XS</div>
+            <div class="size-dot">S</div>
+            <div class="size-dot">M</div>
+            <div class="size-dot">L</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3: Long Coat -->
+    <div class="product-card" onclick="addToCart('Long Coat','$348')">
+      <div class="badge-new">New</div>
+      <div class="card-img-wrap">
+        <div class="card-img-base">
+          <svg viewBox="0 0 200 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="g3a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1c1c2a"/><stop offset="100%" stop-color="#0a0a14"/></linearGradient></defs>
+            <path d="M30 50 Q24 75 22 110 Q20 140 22 165 Q22 200 24 240 Q24 270 28 285 L72 290 Q76 260 80 230 Q84 200 90 175 Q94 200 100 230 Q106 200 110 175 Q116 200 120 230 Q124 260 128 290 L172 285 Q176 270 176 240 Q178 200 178 165 Q180 140 178 110 Q176 75 170 50 Q148 38 100 36 Q52 38 30 50Z" fill="url(#g3a)" stroke="#222236" stroke-width="0.8"/>
+            <path d="M100 36 Q93 50 88 66 Q84 82 86 95 Q93 88 100 86 Q107 88 114 95 Q116 82 112 66 Q107 50 100 36Z" fill="#14142a"/>
+            <line x1="100" y1="86" x2="100" y2="286" stroke="#222236" stroke-width="1.5"/>
+            <path d="M30 50 Q20 40 14 30 L30 16 Q40 30 50 44Z" fill="#14142a"/>
+            <path d="M170 50 Q180 40 186 30 L170 16 Q160 30 150 44Z" fill="#14142a"/>
+          </svg>
+        </div>
+        <div class="card-img-model">
+          <svg viewBox="0 0 300 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="skinM3" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#c8956c"/><stop offset="100%" stop-color="#a0683a"/></radialGradient>
+              <linearGradient id="coatM3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1c1c2a"/><stop offset="100%" stop-color="#0a0a14"/></linearGradient>
+              <radialGradient id="hairM3" cx="50%" cy="0%" r="100%"><stop offset="0%" stop-color="#1a1008"/><stop offset="100%" stop-color="#080604"/></radialGradient>
+              <radialGradient id="glow3" cx="50%" cy="100%" r="50%"><stop offset="0%" stop-color="rgba(244,114,182,0.3)"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+            </defs>
+            <ellipse cx="150" cy="514" rx="65" ry="9" fill="url(#glow3)"/>
+            <!-- legs visible at bottom -->
+            <path d="M108 420 Q104 454 104 480 Q104 500 116 506 Q126 510 132 498 Q136 482 136 460 Q138 482 140 498 Q142 506 150 508 Q162 510 166 498 Q170 480 168 454 Q166 430 162 420Z" fill="#0a0a14"/>
+            <!-- long coat -->
+            <path d="M72 148 Q64 180 62 220 Q60 260 60 300 Q58 340 58 380 Q58 420 62 450 Q66 465 74 465 Q82 465 86 454 Q90 440 92 420 Q96 400 98 380 Q102 400 106 420 Q110 440 114 460 Q118 475 128 476 Q138 475 142 460 Q146 440 150 420 Q154 440 158 460 Q162 475 172 476 Q182 475 186 460 Q190 440 192 420 Q194 400 196 380 Q198 340 198 300 Q198 260 196 220 Q194 180 186 148 Q168 136 150 134 Q132 136 114 140 Q96 144 72 148Z" fill="url(#coatM3)" stroke="#1a1a28" stroke-width="0.8"/>
+            <!-- coat lapel -->
+            <path d="M150 134 Q143 150 138 168 Q134 182 136 196 Q143 188 150 186 Q157 188 164 196 Q166 182 162 168 Q157 150 150 134Z" fill="#12121e"/>
+            <line x1="150" y1="186" x2="150" y2="472" stroke="#1a1a28" stroke-width="2"/>
+            <!-- coat shine/crease -->
+            <path d="M68 180 Q70 240 70 300 Q70 240 74 180Z" fill="#222236" opacity="0.5"/>
+            <path d="M228 180 Q226 240 226 300 Q226 240 222 180Z" fill="#222236" opacity="0.5"/>
+            <!-- arms -->
+            <path d="M72 150 Q52 170 44 208 Q40 228 42 246 Q46 256 56 252 Q64 248 66 234 Q70 210 74 184 Q78 165 78 152Z" fill="url(#coatM3)"/>
+            <path d="M42 246 Q38 266 40 284 Q42 292 50 290 Q58 288 58 278 Q58 260 56 252Z" fill="url(#skinM3)"/>
+            <ellipse cx="46" cy="292" rx="10" ry="11" fill="url(#skinM3)"/>
+            <path d="M228 150 Q248 170 256 208 Q260 228 258 246 Q254 256 244 252 Q236 248 234 234 Q230 210 226 184 Q222 165 222 152Z" fill="url(#coatM3)"/>
+            <path d="M258 246 Q262 266 260 284 Q258 292 250 290 Q242 288 242 278 Q242 260 244 252Z" fill="url(#skinM3)"/>
+            <ellipse cx="254" cy="292" rx="10" ry="11" fill="url(#skinM3)"/>
+            <!-- neck -->
+            <path d="M138 122 Q136 134 136 142 Q143 146 150 146 Q157 146 164 142 Q164 134 162 122Z" fill="url(#skinM3)"/>
+            <!-- head -->
+            <ellipse cx="150" cy="84" rx="36" ry="40" fill="url(#skinM3)"/>
+            <!-- hair -->
+            <path d="M114 74 Q112 50 126 38 Q136 28 150 27 Q164 28 174 38 Q188 50 186 74 Q194 56 190 40 Q180 12 150 10 Q120 12 110 40 Q106 56 114 74Z" fill="url(#hairM3)"/>
+            <path d="M114 74 Q106 95 104 120 Q108 112 110 98 Q113 84 116 76Z" fill="url(#hairM3)"/>
+            <path d="M186 74 Q194 95 196 120 Q192 112 190 98 Q187 84 184 76Z" fill="url(#hairM3)"/>
+            <!-- face -->
+            <path d="M133 78 Q139 74 145 76" stroke="#3d2810" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M155 76 Q161 74 167 78" stroke="#3d2810" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <ellipse cx="140" cy="85" rx="7" ry="5" fill="#0d0806"/>
+            <ellipse cx="160" cy="85" rx="7" ry="5" fill="#0d0806"/>
+            <circle cx="140" cy="85" r="4" fill="#080604"/>
+            <circle cx="160" cy="85" r="4" fill="#080604"/>
+            <circle cx="142" cy="83" r="1.5" fill="#fff" opacity=".8"/>
+            <circle cx="162" cy="83" r="1.5" fill="#fff" opacity=".8"/>
+            <path d="M145 94 Q150 102 155 94" stroke="#9a6040" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <path d="M141 106 Q147 102 150 103 Q153 102 159 106 Q153 112 150 113 Q147 112 141 106Z" fill="#c0504a"/>
+          </svg>
+        </div>
+        <div class="card-glow"></div>
+        <button class="quick-add" onclick="event.stopPropagation();addToCart('Long Coat','$348')">+ Quick Add</button>
+      </div>
+      <div class="card-info">
+        <div class="card-category">Outerwear</div>
+        <div class="card-name">Sculptural Long Faux Leather Coat</div>
+        <div class="card-bottom">
+          <div class="card-price">$348</div>
+          <div class="card-sizes">
+            <div class="size-dot">XS</div>
+            <div class="size-dot">S</div>
+            <div class="size-dot">M</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4: Mini Dress -->
+    <div class="product-card" onclick="addToCart('Mini Dress','$148')">
+      <div class="badge-sale">Limited</div>
+      <div class="card-img-wrap">
+        <div class="card-img-base">
+          <svg viewBox="0 0 200 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="g4a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1828"/><stop offset="100%" stop-color="#0e0a18"/></linearGradient></defs>
+            <path d="M62 48 Q58 70 58 100 Q58 128 60 155 Q62 170 100 174 Q138 170 140 155 Q142 128 142 100 Q142 70 138 48 Q120 58 100 60 Q80 58 62 48Z" fill="url(#g4a)" stroke="#26203a" stroke-width="0.8"/>
+            <path d="M62 48 Q80 62 100 64 Q120 62 138 48 Q128 38 100 36 Q72 38 62 48Z" fill="#16102a"/>
+            <line x1="100" y1="60" x2="100" y2="172" stroke="#26203a" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div class="card-img-model">
+          <svg viewBox="0 0 300 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="skinM4" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#c8956c"/><stop offset="100%" stop-color="#a0683a"/></radialGradient>
+              <linearGradient id="dressM4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1828"/><stop offset="100%" stop-color="#0e0a18"/></linearGradient>
+              <radialGradient id="hairM4" cx="50%" cy="0%" r="100%"><stop offset="0%" stop-color="#1a1008"/><stop offset="100%" stop-color="#080604"/></radialGradient>
+              <radialGradient id="glow4" cx="50%" cy="100%" r="50%"><stop offset="0%" stop-color="rgba(244,114,182,0.35)"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+            </defs>
+            <ellipse cx="150" cy="514" rx="60" ry="10" fill="url(#glow4)"/>
+            <!-- legs skin (dress is short) -->
+            <path d="M112 320 Q108 370 106 420 Q104 460 108 490 Q112 506 122 506 Q132 506 134 492 Q136 470 136 440 Q138 470 140 492 Q142 506 152 506 Q162 506 166 490 Q170 460 168 420 Q166 370 162 320Z" fill="url(#skinM4)"/>
+            <!-- heels -->
+            <path d="M106 490 Q104 502 106 510 Q110 516 122 516 Q132 516 136 508 Q138 500 136 492Z" fill="#0a0a10"/>
+            <path d="M140 490 Q140 500 142 508 Q146 516 158 516 Q168 516 170 508 Q172 500 170 490Z" fill="#0a0a10"/>
+            <!-- mini dress -->
+            <path d="M104 178 Q100 200 100 220 Q100 248 102 270 Q102 295 104 310 Q116 320 150 322 Q184 320 196 310 Q198 295 198 270 Q200 248 200 220 Q200 200 196 178 Q178 164 150 162 Q122 164 104 178Z" fill="url(#dressM4)" stroke="#26203a" stroke-width="0.8"/>
+            <!-- strapless top detail -->
+            <path d="M104 178 Q127 192 150 194 Q173 192 196 178" stroke="#26203a" stroke-width="1.5" fill="none"/>
+            <line x1="150" y1="164" x2="150" y2="318" stroke="#26203a" stroke-width="1.2"/>
+            <!-- arms skin -->
+            <path d="M104 180 Q84 196 76 232 Q72 252 74 268 Q78 278 86 274 Q94 270 96 256 Q100 232 104 208Z" fill="url(#skinM4)"/>
+            <path d="M74 268 Q70 288 72 306 Q74 314 82 312 Q90 310 90 300 Q90 282 86 274Z" fill="url(#skinM4)"/>
+            <ellipse cx="78" cy="314" rx="10" ry="11" fill="url(#skinM4)"/>
+            <path d="M196 180 Q216 196 224 232 Q228 252 226 268 Q222 278 214 274 Q206 270 204 256 Q200 232 196 208Z" fill="url(#skinM4)"/>
+            <path d="M226 268 Q230 288 228 306 Q226 314 218 312 Q210 310 210 300 Q210 282 214 274Z" fill="url(#skinM4)"/>
+            <ellipse cx="222" cy="314" rx="10" ry="11" fill="url(#skinM4)"/>
+            <!-- neck -->
+            <path d="M138 150 Q136 162 136 170 Q143 174 150 174 Q157 174 164 170 Q164 162 162 150Z" fill="url(#skinM4)"/>
+            <!-- head -->
+            <ellipse cx="150" cy="112" rx="36" ry="40" fill="url(#skinM4)"/>
+            <!-- hair -->
+            <path d="M114 102 Q112 78 126 66 Q136 56 150 55 Q164 56 174 66 Q188 78 186 102 Q194 84 190 68 Q180 40 150 38 Q120 40 110 68 Q106 84 114 102Z" fill="url(#hairM4)"/>
+            <path d="M114 102 Q106 122 104 148 Q108 140 110 126 Q113 112 116 104Z" fill="url(#hairM4)"/>
+            <path d="M186 102 Q194 122 196 148 Q192 140 190 126 Q187 112 184 104Z" fill="url(#hairM4)"/>
+            <!-- face -->
+            <path d="M133 106 Q139 102 145 104" stroke="#3d2810" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M155 104 Q161 102 167 106" stroke="#3d2810" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <ellipse cx="140" cy="113" rx="7" ry="5" fill="#0d0806"/>
+            <ellipse cx="160" cy="113" rx="7" ry="5" fill="#0d0806"/>
+            <circle cx="140" cy="113" r="4" fill="#080604"/>
+            <circle cx="160" cy="113" r="4" fill="#080604"/>
+            <circle cx="142" cy="111" r="1.5" fill="#fff" opacity=".8"/>
+            <circle cx="162" cy="111" r="1.5" fill="#fff" opacity=".8"/>
+            <path d="M145 122 Q150 130 155 122" stroke="#9a6040" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <path d="M141 134 Q147 130 150 131 Q153 130 159 134 Q153 140 150 141 Q147 140 141 134Z" fill="#c0504a"/>
+            <!-- pink atmosphere -->
+            <ellipse cx="150" cy="380" rx="90" ry="80" fill="rgba(244,114,182,0.05)"/>
+          </svg>
+        </div>
+        <div class="card-glow"></div>
+        <button class="quick-add" onclick="event.stopPropagation();addToCart('Mini Dress','$148')">+ Quick Add</button>
+      </div>
+      <div class="card-info">
+        <div class="card-category">Dresses</div>
+        <div class="card-name">Strapless Mini Faux Leather Dress</div>
+        <div class="card-bottom">
+          <div class="card-price">$148</div>
+          <div class="card-sizes">
+            <div class="size-dot">XS</div>
+            <div class="size-dot">S</div>
+            <div class="size-dot">M</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURED BANNER -->
+<div class="featured-banner">
+  <div class="featured-text">
+    <div class="featured-label">✦ The Story</div>
+    <h2 class="featured-title">
+      MADE FOR<br>
+      <em>the bold</em>
+    </h2>
+    <p class="featured-desc">Each piece in Drop 001 is designed to make a statement — faux leather that moves like a second skin, crafted for those who refuse to blend in.</p>
+    <div class="featured-stats">
+      <div class="fstat"><div class="fstat-num">6</div><div class="fstat-label">Pieces</div></div>
+      <div class="fstat"><div class="fstat-num">001</div><div class="fstat-label">Drop</div></div>
+      <div class="fstat"><div class="fstat-num">∞</div><div class="fstat-label">Confidence</div></div>
+    </div>
+    <a href="#" class="hero-cta" style="font-size:9px;padding:14px 32px">Explore Drop 001 ↗</a>
+  </div>
+  <div class="featured-visual">
+    <div class="featured-circle">
+      <svg class="featured-model-svg" viewBox="0 0 280 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="sfSkin" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#c8956c"/><stop offset="100%" stop-color="#a0683a"/></radialGradient>
+          <linearGradient id="sfDress" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1828"/><stop offset="100%" stop-color="#0e0a18"/></linearGradient>
+          <radialGradient id="sfHair" cx="50%" cy="0%" r="100%"><stop offset="0%" stop-color="#1a1008"/><stop offset="100%" stop-color="#080604"/></radialGradient>
+          <radialGradient id="sfGlow" cx="50%" cy="100%" r="60%"><stop offset="0%" stop-color="rgba(244,114,182,0.4)"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+        </defs>
+        <ellipse cx="140" cy="354" rx="65" ry="10" fill="url(#sfGlow)"/>
+        <path d="M100 220 Q96 255 94 285 Q92 310 96 330 Q100 346 114 348 Q124 350 128 338 Q132 316 132 290 Q134 316 136 338 Q140 350 152 348 Q164 346 168 330 Q172 310 168 285 Q164 255 160 220Z" fill="#0a0a14"/>
+        <path d="M88 148 Q84 168 84 190 Q84 210 86 230 Q88 248 90 260 Q104 270 140 272 Q176 270 190 260 Q192 248 194 230 Q196 210 196 190 Q196 168 192 148 Q174 136 140 134 Q106 136 88 148Z" fill="url(#sfDress)"/>
+        <path d="M88 150 Q114 164 140 166 Q166 164 192 150" stroke="#26203a" stroke-width="1.5" fill="none"/>
+        <path d="M88 148 Q68 164 60 196 Q56 212 58 226 Q62 234 70 230 Q78 226 80 214 Q84 196 88 174Z" fill="url(#sfSkin)"/>
+        <path d="M58 226 Q54 242 56 256 Q58 262 66 260 Q72 256 72 248 Q72 234 70 230Z" fill="url(#sfSkin)"/>
+        <path d="M192 148 Q212 164 220 196 Q224 212 222 226 Q218 234 210 230 Q202 226 200 214 Q196 196 192 174Z" fill="url(#sfSkin)"/>
+        <path d="M222 226 Q226 242 224 256 Q222 262 214 260 Q208 256 208 248 Q208 234 210 230Z" fill="url(#sfSkin)"/>
+        <path d="M128 126 Q126 136 126 142 Q133 146 140 146 Q147 146 154 142 Q154 136 152 126Z" fill="url(#sfSkin)"/>
+        <ellipse cx="140" cy="96" rx="34" ry="38" fill="url(#sfSkin)"/>
+        <path d="M106 86 Q104 64 118 52 Q128 42 140 41 Q152 42 162 52 Q176 64 174 86 Q182 68 178 52 Q168 26 140 24 Q112 26 102 52 Q98 68 106 86Z" fill="url(#sfHair)"/>
+        <path d="M106 86 Q98 108 96 132 Q100 124 102 110 Q105 96 108 88Z" fill="url(#sfHair)"/>
+        <path d="M174 86 Q182 108 184 132 Q180 124 178 110 Q175 96 172 88Z" fill="url(#sfHair)"/>
+        <path d="M125 100 Q131 96 137 98" stroke="#3d2810" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <path d="M143 98 Q149 96 155 100" stroke="#3d2810" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <ellipse cx="132" cy="107" rx="6" ry="4.5" fill="#0d0806"/>
+        <ellipse cx="148" cy="107" rx="6" ry="4.5" fill="#0d0806"/>
+        <circle cx="132" cy="107" r="3.5" fill="#080604"/>
+        <circle cx="148" cy="107" r="3.5" fill="#080604"/>
+        <circle cx="134" cy="105" r="1.3" fill="#fff" opacity=".8"/>
+        <circle cx="150" cy="105" r="1.3" fill="#fff" opacity=".8"/>
+        <path d="M137 116 Q140 122 143 116" stroke="#9a6040" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+        <path d="M133 126 Q137 122 140 123 Q143 122 147 126 Q143 132 140 133 Q137 132 133 126Z" fill="#c0504a"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="section-label" style="margin-bottom:12px">✦ Join the List</div>
+  <h2 class="nl-title">GET EARLY ACCESS</h2>
+  <p class="nl-sub">Be the first to know about new drops, exclusive offers & more.</p>
+  <div class="nl-form">
+    <input class="nl-input" type="email" placeholder="your@email.com"/>
+    <button class="nl-btn">Subscribe</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand-name">KHY</div>
+    <p class="footer-desc">Premium faux leather essentials. Bold by design, sustainable by choice.</p>
+  </div>
+  <div>
+    <div class="footer-col-title">Shop</div>
+    <ul class="footer-links">
+      <li><a href="#">Drop 001</a></li>
+      <li><a href="#">All Collections</a></li>
+      <li><a href="#">New Arrivals</a></li>
+      <li><a href="#">Sale</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-col-title">Help</div>
+    <ul class="footer-links">
+      <li><a href="#">Size Guide</a></li>
+      <li><a href="#">Shipping</a></li>
+      <li><a href="#">Returns</a></li>
+      <li><a href="#">FAQ</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-col-title">Brand</div>
+    <ul class="footer-links">
+      <li><a href="#">About</a></li>
+      <li><a href="#">Sustainability</a></li>
+      <li><a href="#">Press</a></li>
+      <li><a href="#">Careers</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 KHY. All rights reserved.</span>
+    <div class="socials">
+      <a class="social-btn" href="#">in</a>
+      <a class="social-btn" href="#">tw</a>
+      <a class="social-btn" href="#">ig</a>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast" style="position:fixed;bottom:32px;right:32px;background:var(--dark2);border:1px solid var(--pink);color:var(--text);padding:16px 24px;font-size:11px;letter-spacing:1px;z-index:9999;transform:translateY(100px);opacity:0;transition:all 0.4s;border-left:3px solid var(--pink);max-width:280px"></div>
+
+<script>
+// CURSOR
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.transform=`translate(${mx-6}px,${my-6}px)`;
+});
+setInterval(()=>{
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  ring.style.transform=`translate(${rx-18}px,${ry-18}px)`;
+},16);
+document.querySelectorAll('.product-card,.nav-icon,.hero-cta,.cat-card,.btn-buy,.quick-add').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cur.style.transform+=' scale(2)';
+    ring.style.width='60px';ring.style.height='60px';
+    ring.style.marginLeft='-12px';ring.style.marginTop='-12px';
+  });
+  el.addEventListener('mouseleave',()=>{
+    ring.style.width='36px';ring.style.height='36px';
+    ring.style.marginLeft='0';ring.style.marginTop='0';
+  });
+});
+
+// CART
+let cartCount=0;
+function addToCart(name,price){
+  cartCount++;
+  const icon=document.querySelector('.nav-icon:last-child');
+  if(icon){
+    icon.style.borderColor='var(--pink)';
+    icon.style.color='var(--pink)';
+    setTimeout(()=>{icon.style.borderColor='';icon.style.color='';},800);
+  }
+  showToast(`Added to cart: ${name} — ${price}`);
+}
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.style.transform='translateY(0)';t.style.opacity='1';
+  setTimeout(()=>{t.style.transform='translateY(100px)';t.style.opacity='0';},2800);
+}
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.product-card,.featured-banner,.cat-card').forEach(el=>{
+  el.style.opacity='0';el.style.transform='translateY(24px)';
+  el.style.transition='opacity 0.7s ease, transform 0.7s ease';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>

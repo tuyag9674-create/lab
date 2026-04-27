@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English-Mongolian Flashcards</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .perspective { perspective: 1000px; }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        .flipped { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        .flip-card-back { transform: rotateY(180deg); }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen p-4 md:p-8 font-sans">
+    <div class="max-w-2xl mx-auto">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-slate-800 mb-2">Үгийн баялаг: Flashcards</h1>
+            <p class="text-slate-600">Англи - Монгол хэлний үг цээжлэх карт</p>
+        </header>
+
+        <div class="flex flex-wrap justify-center gap-3 mb-8">
+            <button onclick="changeMode('en-mn')" id="btn-en-mn" class="px-4 py-2 rounded-full bg-blue-600 text-white font-medium shadow-md">EN → MN</button>
+            <button onclick="changeMode('mn-en')" id="btn-mn-en" class="px-4 py-2 rounded-full bg-white text-blue-600 border border-blue-600 font-medium shadow-md">MN → EN</button>
+            <button onclick="shuffleWords()" class="px-4 py-2 rounded-full bg-emerald-500 text-white font-medium shadow-md">Холих 🔀</button>
+            <button onclick="resetAll()" class="px-4 py-2 rounded-full bg-slate-500 text-white font-medium shadow-md">Сэргээх 🔄</button>
+        </div>
+
+        <div class="flex flex-col items-center mb-6">
+            <div id="card-container" class="perspective w-full max-w-sm h-64 mb-6">
+                <div id="flashcard" class="flip-card-inner" onclick="flipCard()">
+                    <div class="flip-card-front bg-white border-2 border-blue-100">
+                        <span id="front-text" class="text-2xl font-semibold text-blue-800"></span>
+                    </div>
+                    <div class="flip-card-back bg-blue-600 text-white">
+                        <span id="back-text" class="text-2xl font-medium"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <button onclick="markAsMastered()" class="bg-blue-600 text-white px-8 py-3 rounded-xl font-bold shadow-lg hover:bg-blue-700 active:scale-95 transition-all">
+                Цээжилсэн ✅
+            </button>
+        </div>
+
+        <div class="flex justify-between items-center px-4 mb-10">
+            <button onclick="prevCard()" class="bg-slate-200 hover:bg-slate-300 p-3 rounded-full transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <div id="progress" class="text-slate-500 font-bold text-lg">0 / 0</div>
+            <button onclick="nextCard()" class="bg-slate-200 hover:bg-slate-300 p-3 rounded-full transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+        </div>
+
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-100">
+            <h2 class="text-lg font-bold text-slate-800 mb-4 flex justify-between">
+                Үлдсэн үгс: <span id="count-remaining" class="text-blue-600">0</span>
+            </h2>
+            <div id="word-list" class="space-y-2 h-96 overflow-y-auto pr-2"></div>
+        </div>
+    </div>
+
+    <script>
+        const originalVocabulary = [
+            { en: "a cake", mn: "бялуу" }, { en: "a biscuit", mn: "жигнэмэг" }, { en: "a toast", mn: "шарсан талх" },
+            { en: "a crisp", mn: "шарсан төмс, чипс" }, { en: "a fish", mn: "загас" }, { en: "a ground beef", mn: "үхрийн татсан мах" },
+            { en: "a bean", mn: "шош" }, { en: "a pea", mn: "вандуй" }, { en: "a mushroom", mn: "мөөг" },
+            { en: "a garlic", mn: "сармис" }, { en: "an onion", mn: "сонгино" }, { en: "a pear", mn: "лийр" },
+            { en: "a raisin", mn: "үзэм" }, { en: "a baguette", mn: "багет талх" }, { en: "beer", mn: "шар айраг" },
+            { en: "herbs", mn: "ургамал" }, { en: "a lamb", mn: "хурга" }, { en: "cider", mn: "алимны шүүс" },
+            { en: "mashed potatoes", mn: "нухсан төмс" }, { en: "fried egg", mn: "шарсан өндөг" },
+            { en: "scrambled egg", mn: "жижиглэж хуурсан өндөг" }, { en: "brown/ white bread", mn: "хар/цагаан талх" },
+            { en: "rare/medium steak", mn: "шүүрхий/дунд зэргийн болгосон стейк" }, { en: "regular/diet soda", mn: "чихэртэй ихтэй/чихэр багатай ундаа" },
+            { en: "skimmed/full-cream milk", mn: " өөх тосгүй/өөх тос ихтэй сүү" }, { en: "single/double cream", mn: "бага өөх тостой крем/өөх тос ихтэй" },
+            { en: "still/sparkling water", mn: "жирийн/бөмблөгтэй ус" }, { en: "sweet/dry wine", mn: "чихэрлэг/ хуурай дарс" },
+            { en: "plain/milk chocolate", mn: "сүүгүй цэвэр шоколад/сүүтэй шоколад" }, { en: "tinned/fresh fish", mn: "лаазалсан/шинэ загас" },
+            { en: "supper", mn: "оройн хоол" }, { en: "a snack", mn: "амттан" }, { en: "a cup of tea", mn: "аяга цай" },
+            { en: "a loaf of bread", mn: "бүхэл талх" }, { en: "a pinch of salt", mn: "чимх давс" }, { en: "a carton of milk", mn: "хайрцаг сүү" },
+            { en: "a glass of water", mn: "aяга ус" }, { en: "a jar of jam", mn: "жимсний чанамал (савтай)" },
+            { en: "a slice of cake", mn: "зүсэм бялуу" }, { en: "a bar of chocolate", mn: "шопколад" },
+            { en: "a full-course dinner", mn: "бүрэн сет хоол" }, { en: "a main course", mn: "үндсэн хоол" },
+            { en: "a takeaway", mn: "авч явах хоол" }, { en: "a custard", mn: "амтат крем" }, { en: "a mustard", mn: "гич" },
+            { en: "an order / order in a restaurant", mn: "захиалга өгөх" }, { en: "prepare food", mn: "хоолоо бэлтгэх" },
+            { en: "serve food", mn: "хоолоор үйлчлэх" }, { en: "a discount", mn: "хямдрал" }, { en: "affordable", mn: "боломжийн үнэтэй" },
+            { en: "plasma", mn: "сийвэн" }, { en: "mineral water", mn: "эрдэст ус" }, { en: "ingredients", mn: "орц найрлага" },
+            { en: "art", mn: "урлаг, гоо зүйн хичээл" }, { en: "science", mn: "шинжлэх ухааны хичээл" }, { en: "history", mn: "түүх" },
+            { en: "geography(physical education)", mn: "газар зүй" }, { en: "P.E(physical education)", mn: "биеийн тамир" },
+            { en: "drama", mn: "театр драмын хичээл" }, { en: "I.T(information technology)", mn: "мэдээллийн технологи" },
+            { en: "foreign language", mn: "гадаад хэл" }, { en: "social studies", mn: "нийгмийн ухааны хичээл" },
+            { en: "technology", mn: "технологи" }, { en: "philosophy", mn: "философи" }, { en: "graphic design", mn: "график дизайн" },
+            { en: "literature", mn: "уран зохиол" }, { en: "algebra", mn: "алгебр, тоо" }, { en: "geometry", mn: "геометр" },
+            { en: "set a good example", mn: "сайн үлгэр дуурайлал үзүүлэх" }, { en: "follow one's own path", mn: "өөрийн замыг хөөх" },
+            { en: "follow the rules", mn: "дүрэм журам" }, { en: "get a better education", mn: "сайн боловсрол эзэмших" },
+            { en: "accommodation", mn: "орон байр " }, { en: "a facility", mn: "багаж хэрэгсэл" }, { en: "reservation", mn: " захиалга" },
+            { en: "a ferry", mn: "усан онгоц " }, { en: "fill in the form", mn: "анкет бөглөх" }, { en: "sign one's name", mn: "гарын үсэг зурах" },
+            { en: "order room service", mn: "өрөөний үйлчилгээ дуудах" }, { en: "make a reservation", mn: "урьдчилан захиалах" },
+            { en: "a single room", mn: "нэг ортрй өрөө" }, { en: "double room", mn: "хоёр ортой өрөө" },
+            { en: "a country code", mn: "улсын код (+976)..." }, { en: "a harbour", mn: "боомт" }, { en: "a sailing", mn: "завиар аялах" },
+            { en: "a bullet train", mn: "түргэн галт тэрэг" }, { en: "a beach", mn: "далайн эрэг" }, { en: "a commute time", mn: "зорчих хугацаа" },
+            { en: "a trip", mn: "богино аялал" }, { en: "a journey", mn: "аялал" }, { en: "travel", mn: "урт хугацааны аялал" },
+            { en: "a scenery", mn: "байгалийн үзэмж" }, { en: "a landscape", mn: "газар нутагь байгалийн тогтоц газар" },
+            { en: "a route", mn: " зам" }, { en: "a local delicacy", mn: "тухайн бүс нутгийнхны дуртай амттай хоол нь" },
+            { en: "optimistic", mn: "өөдрөг үзэлтэн" }, { en: "pessimistic", mn: "гутранги үзэлтэн" },
+            { en: "a positive thinker", mn: "өөдрөг сэтгэгч" }, { en: "negative thought", mn: "сөрөг бодол" },
+            { en: "set off on one's way home", mn: "гэртээ харих замдаа гарах" }, { en: "to fall off into something", mn: "ямар нэг зүйл рүү унах" },
+            { en: "what a pity!", mn: "ямар өрөвдөлтэй юм бэ!" }, { en: "to beat someone at something", mn: "хэн нэгнийг ямар нэг зүйл дээр ялах, дийлэх" },
+            { en: "rainforest", mn: "халуун орны ой" }, { en: "headache", mn: "толгойн өвчин" }, { en: "experience", mn: "туршлага" },
+        ];
+
+        let vocabulary = [...originalVocabulary];
+        let currentIndex = 0;
+        let mode = 'en-mn';
+
+        function updateCard() {
+            const front = document.getElementById('front-text');
+            const back = document.getElementById('back-text');
+            const progress = document.getElementById('progress');
+            const flashcard = document.getElementById('flashcard');
+
+            if (vocabulary.length === 0) {
+                front.innerText = "Гайхалтай! 🎉";
+                back.innerText = "Бүх үгээ цээжилж дууслаа.";
+                progress.innerText = "0 / 0";
+                return;
+            }
+
+            if (currentIndex >= vocabulary.length) currentIndex = 0;
+            
+            const card = vocabulary[currentIndex];
+            front.innerText = mode === 'en-mn' ? card.en : card.mn;
+            back.innerText = mode === 'en-mn' ? card.mn : card.en;
+            progress.innerText = `${currentIndex + 1} / ${vocabulary.length}`;
+            flashcard.classList.remove('flipped');
+        }
+
+        function flipCard() {
+            document.getElementById('flashcard').classList.toggle('flipped');
+        }
+
+        function nextCard() {
+            if (vocabulary.length === 0) return;
+            currentIndex = (currentIndex + 1) % vocabulary.length;
+            updateCard();
+        }
+
+        function prevCard() {
+            if (vocabulary.length === 0) return;
+            currentIndex = (currentIndex - 1 + vocabulary.length) % vocabulary.length;
+            updateCard();
+        }
+
+        function markAsMastered() {
+            if (vocabulary.length === 0) return;
+            
+            // Одоо байгаа үгийг хасах
+            vocabulary.splice(currentIndex, 1);
+            
+            // Хэрэв жагсаалт хоосон болоогүй бол currentIndex-ийг тохируулах
+            if (currentIndex >= vocabulary.length && vocabulary.length > 0) {
+                currentIndex = 0;
+            }
+            
+            updateCard();
+            renderList();
+        }
+
+        function shuffleWords() {
+            for (let i = vocabulary.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [vocabulary[i], vocabulary[j]] = [vocabulary[j], vocabulary[i]];
+            }
+            currentIndex = 0;
+            updateCard();
+            renderList();
+        }
+
+        function resetAll() {
+            if (confirm("Цээжилсэн үгсээ сэргээж, дахин эхлэх үү?")) {
+                vocabulary = [...originalVocabulary];
+                currentIndex = 0;
+                updateCard();
+                renderList();
+            }
+        }
+
+        function changeMode(newMode) {
+            mode = newMode;
+            document.getElementById('btn-en-mn').className = mode === 'en-mn' ? 'px-4 py-2 rounded-full bg-blue-600 text-white font-medium shadow-md' : 'px-4 py-2 rounded-full bg-white text-blue-600 border border-blue-600 font-medium shadow-md';
+            document.getElementById('btn-mn-en').className = mode === 'mn-en' ? 'px-4 py-2 rounded-full bg-blue-600 text-white font-medium shadow-md' : 'px-4 py-2 rounded-full bg-white text-blue-600 border border-blue-600 font-medium shadow-md';
+            updateCard();
+        }
+
+        function renderList() {
+            const listContainer = document.getElementById('word-list');
+            document.getElementById('count-remaining').innerText = vocabulary.length;
+            listContainer.innerHTML = vocabulary.map((word, idx) => `
+                <div class="flex justify-between items-center p-3 hover:bg-slate-50 border-b border-slate-50 last:border-0 rounded-lg cursor-pointer transition-colors" onclick="goToWord(${idx})">
+                    <span class="font-medium text-slate-700">${word.en}</span>
+                    <span class="text-slate-500">${word.mn}</span>
+                </div>
+            `).join('');
+        }
+
+        function goToWord(index) {
+            currentIndex = index;
+            updateCard();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.onload = () => {
+            updateCard();
+            renderList();
+        };
+
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') { e.preventDefault(); flipCard(); }
+            else if (e.code === 'ArrowRight') nextCard();
+            else if (e.code === 'ArrowLeft') prevCard();
+            else if (e.code === 'Enter') markAsMastered();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lash By Lily - Shopify Theme Design</title>
+    <!-- Google Fonts ашиглан гоёмсог фонт оруулж байна -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --soft-pink: #FBCFE8; /* Зураг дээрх ягаан өнгө */
+            --dark-black: #050505;
+            --white: #ffffff;
+            --text-gray: #a1a1a1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-black);
+            color: var(--white);
+            line-height: 1.6;
+        }
+
+        /* Announcement Bar */
+        .announcement-bar {
+            background-color: var(--soft-pink);
+            color: var(--dark-black);
+            text-align: center;
+            padding: 8px 0;
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 400;
+        }
+
+        /* Header / Nav */
+        header {
+            padding: 20px 0;
+            text-align: center;
+            background-color: var(--dark-black);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+        }
+
+        .logo-main {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .logo-sub {
+            font-size: 9px;
+            letter-spacing: 3px;
+            color: var(--text-gray);
+            margin-top: -5px;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #111, #000);
+        }
+
+        .hero-bg-text {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .hero-bg-text p {
+            font-size: 12px;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+        }
+
+        .hero-bg-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 70px;
+            line-height: 1;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .hero-bg-text h1 span {
+            display: block;
+            font-style: normal;
+            font-size: 80px;
+            margin-top: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .btn-book {
+            margin-top: 30px;
+            background-color: var(--soft-pink);
+            color: var(--dark-black);
+            border: none;
+            padding: 12px 40px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        /* Floating elements for visual effect (representing images in the screenshot) */
+        .hero-model {
+            position: absolute;
+            left: 5%;
+            bottom: 0;
+            height: 90%;
+            z-index: 0;
+            opacity: 0.8;
+        }
+
+        .hero-product {
+            position: absolute;
+            right: 5%;
+            top: 15%;
+            width: 250px;
+            transform: rotate(15deg);
+            z-index: 0;
+        }
+
+        /* Categories Section (Pink Background) */
+        .categories-section {
+            background-color: var(--soft-pink);
+            padding: 60px 0;
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+        }
+
+        .category-item {
+            text-align: center;
+            color: var(--dark-black);
+        }
+
+        .circle-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #000;
+            border: 3px solid #fff;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .circle-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .category-item p {
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+
+        /* Hey Babe Section */
+        .intro-section {
+            padding: 80px 20px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .intro-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .intro-section p {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--white);
+            color: var(--white);
+            padding: 10px 30px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        /* Collection Banner */
+        .collection-banner {
+            background: url('https://www.transparenttextures.com/patterns/pinstripe.png'), var(--soft-pink);
+            margin: 40px auto;
+            width: 90%;
+            padding: 40px;
+            text-align: center;
+            color: var(--dark-black);
+            box-shadow: inset 0 0 50px rgba(255,255,255,0.5);
+        }
+
+        .collection-banner h3 {
+            font-size: 14px;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        .collection-banner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 45px;
+            letter-spacing: 3px;
+        }
+
+        /* Product Cards Section */
+        .products-section {
+            padding: 60px 5%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--soft-pink);
+            padding: 20px;
+            text-align: center;
+            color: var(--dark-black);
+            position: relative;
+        }
+
+        .product-card h4 {
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .product-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .product-card .img-placeholder {
+            background-color: #fff;
+            height: 250px;
+            width: 100%;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-card .img-placeholder img {
+            width: 80%;
+            height: 80%;
+            object-fit: contain;
+        }
+
+        .product-card .label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        /* Journey Section */
+        .journey-section {
+            background-color: var(--soft-pink);
+            color: var(--dark-black);
+            padding: 100px 5%;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .journey-content {
+            max-width: 500px;
+        }
+
+        .journey-content p {
+            font-size: 14px;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .journey-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 60px;
+            line-height: 0.9;
+        }
+
+        .mirror-effect {
+            position: absolute;
+            right: 10%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            border: 15px solid #fff;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            background: #ddd;
+            overflow: hidden;
+        }
+
+        .mirror-effect img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Footer icons / bottom spacing */
+        .footer-spacer {
+            height: 100px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .products-section {
+                grid-template-columns: 1fr;
+            }
+            .categories-section {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            .hero-bg-text h1 {
+                font-size: 40px;
+            }
+            .hero-bg-text h1 span {
+                font-size: 45px;
+            }
+            .mirror-effect {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="announcement-bar">
+        WELCOME TO OUR STORE
+    </div>
+
+    <header>
+        <div class="header-top">
+            <div class="header-icon">🔍</div>
+            <div class="logo-area">
+                <div class="logo-main">SHOPIFY THEME</div>
+                <div class="logo-sub">BY THE BOSSYBABES</div>
+            </div>
+            <div class="header-icons">👤 🛒</div>
+        </div>
+        <nav>
+            <ul>
+                <li>Home</li>
+                <li>Catalog</li>
+                <li>FAQs</li>
+                <li>Contact</li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <!-- Placeholder icons/images as per screenshot -->
+        <div class="hero-bg-text">
+            <p>YOUR LOGO</p>
+            <h1>Get the <span>LASHES YOU DESERVE</span></h1>
+            <button class="btn-book">BOOK TODAY!</button>
+        </div>
+    </section>
+
+    <section class="categories-section">
+        <div class="category-item">
+            <div class="circle-img">
+                <img src="https://images.unsplash.com/photo-1583001931096-959e9a1a6223?auto=format&fit=crop&q=80&w=200" alt="Best Sellers">
+            </div>
+            <p>Best Sellers</p>
+        </div>
+        <div class="category-item">
+            <div class="circle-img">
+                <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&q=80&w=200" alt="Trays">
+            </div>
+            <p>Trays</p>
+        </div>
+        <div class="category-item">
+            <div class="circle-img">
+                <img src="https://images.unsplash.com/photo-1626015154366-da62665ad558?auto=format&fit=crop&q=80&w=200" alt="Tools">
+            </div>
+            <p>Tools</p>
+        </div>
+        <div class="category-item">
+            <div class="circle-img">
+                <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&q=80&w=200" alt="On Sale">
+            </div>
+            <p>On Sale</p>
+        </div>
+    </section>
+
+    <section class="intro-section">
+        <h2>HEY BABE!</h2>
+        <p>Unveil your unique beauty and elevate your confidence with our exquisite lash extensions. We believe in enhancing your natural allure, providing high-quality lashes that celebrate your individuality and effortlessly transform your look.</p>
+        <button class="btn-outline">LET'S SHOP</button>
+    </section>
+
+    <div class="collection-banner">
+        <h3>HELLO BABE.</h3>
+        <h2>SHOP BY COLLECTIONS</h2>
+    </div>
+
+    <section class="products-section">
+        <div class="product-card">
+            <h4>LASH SUPPLIES</h4>
+            <h3>LASH SERUMS</h3>
+            <div class="img-placeholder">
+                <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&q=80&w=200" alt="Serum">
+            </div>
+            <p class="label">Serums</p>
+        </div>
+        <div class="product-card">
+            <h4>LASH SUPPLIES</h4>
+            <h3>LASH TRAYS</h3>
+            <div class="img-placeholder">
+                <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&q=80&w=200" alt="Trays">
+            </div>
+            <p class="label">Trays</p>
+        </div>
+        <div class="product-card">
+            <h4>LASH SUPPLIES</h4>
+            <h3>LASH SHAMPOO</h3>
+            <div class="img-placeholder">
+                <img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&q=80&w=200" alt="Shampoo">
+            </div>
+            <p class="label">Shampoo</p>
+        </div>
+    </section>
+
+    <section class="journey-section">
+        <div class="journey-content">
+            <p>YOUR LOGO</p>
+            <p>YOUR JOURNEY TO</p>
+            <h2>FLAWLESS LASHES</h2>
+        </div>
+        <div class="mirror-effect">
+            <img src="https://images.unsplash.com/photo-1583001931096-959e9a1a6223?auto=format&fit=crop&q=80&w=600" alt="Model">
+        </div>
+    </section>
+
+    <div class="footer-spacer"></div>
+
+</body>
+</html>

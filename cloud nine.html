@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Nine - Beauty Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --primary-pink: #ff69b4;
+            --soft-pink: #fff0f5;
+            --text-dark: #333;
+            --text-muted: #777;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Top Header */
+        .top-navbar {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .search-bar {
+            background-color: #f5f5f5;
+            border-radius: 20px;
+            padding: 5px 20px;
+            border: none;
+            width: 100%;
+        }
+
+        /* Categories Nav */
+        .category-nav {
+            font-size: 14px;
+            font-weight: 500;
+            border-bottom: 1px solid #f8f8f8;
+        }
+        .category-nav .nav-link {
+            color: var(--text-dark);
+            padding: 12px 15px;
+            transition: color 0.3s;
+        }
+        .category-nav .nav-link:hover {
+            color: var(--primary-pink);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background-color: #fce4ec;
+            position: relative;
+            overflow: hidden;
+            min-height: 450px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+        .hero-content h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 3px 3px 0px var(--primary-pink);
+            line-height: 0.9;
+            margin-bottom: 20px;
+        }
+        .hero-pink-text {
+            color: var(--primary-pink);
+            text-shadow: none;
+        }
+        .hero-img {
+            max-width: 100%;
+            height: auto;
+            transform: scale(1.1);
+        }
+
+        /* Round Icons */
+        .round-category {
+            text-align: center;
+            margin-bottom: 40px;
+            cursor: pointer;
+        }
+        .round-category img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: #fff;
+            object-fit: cover;
+            border: 1px solid #eee;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .round-category:hover img {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.2);
+            border-color: var(--primary-pink);
+        }
+        .round-category span {
+            font-size: 13px;
+            font-weight: 500;
+            display: block;
+        }
+
+        /* Product Cards */
+        .section-title {
+            font-weight: bold;
+            font-size: 1.6rem;
+            margin-bottom: 30px;
+        }
+        .product-card {
+            border: none;
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        .product-card .img-wrapper {
+            background-color: #f9f9f9;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 1/1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .product-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .price {
+            font-weight: bold;
+            color: #000;
+            font-size: 1.1rem;
+        }
+        .badge-promo {
+            background-color: #00bcd4;
+            color: white;
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 4px;
+            z-index: 2;
+        }
+
+        /* Banner */
+        .middle-banner {
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 50px 0;
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1f5fe 100%);
+        }
+        .banner-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #fff;
+            padding: 70px 0 30px;
+            border-top: 1px solid #eee;
+            font-size: 14px;
+        }
+        .footer-title {
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: #000;
+        }
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover {
+            color: var(--primary-pink);
+        }
+        .app-badges img {
+            height: 35px;
+            margin-bottom: 10px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="container top-navbar">
+            <div class="row align-items-center">
+                <div class="col-6 col-md-2">
+                    <h3 class="fw-bold m-0" style="letter-spacing: -1px;">CLOUD NINE</h3>
+                </div>
+                <div class="col-md-6 d-none d-md-block">
+                    <div class="position-relative">
+                        <input type="text" class="search-bar" placeholder="Бүтээгдэхүүн, брэнд хайх...">
+                        <i class="fa fa-search position-absolute" style="right: 20px; top: 12px; color: #999;"></i>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 text-end">
+                    <span class="me-3 fs-5 cursor-pointer"><i class="fa-regular fa-heart"></i></span>
+                    <span class="me-3 fs-5 position-relative cursor-pointer">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 9px; padding: 3px 5px;">2</span>
+                    </span>
+                    <span class="fs-5 cursor-pointer"><i class="fa-regular fa-user"></i></span>
+                    <button class="btn btn-outline-dark btn-sm ms-3 rounded-pill px-3 d-none d-sm-inline-block">Loyalty</button>
+                </div>
+            </div>
+        </div>
+
+        <nav class="container d-none d-lg-block">
+            <ul class="nav category-nav justify-content-center">
+                <li class="nav-item"><a class="nav-link" href="#">Нүүр</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Арьс арчилгаа</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Нүүр будалт</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Үс & Бие арчилгаа</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Хүүхдийн</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Сүрчиг</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Эрэгтэй</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Бэлгийн багц</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Slider Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 hero-content">
+                    <h1>Check<br><span class="hero-pink-text">Your Cart!</span></h1>
+                    <p class="mt-4 fs-5 opacity-75">Loyalty хөтөлбөрийн "Pro Cloudie" хэрэглэгч нар маань яг одоо <strong>САГСАА ШАЛГААРАЙ!</strong></p>
+                    <button class="btn btn-dark rounded-pill px-4 py-2 mt-3">Шалгах</button>
+                </div>
+                <div class="col-md-6 text-center">
+                    <img src="download (2).jpg" class="hero-img" alt="Cosmetic Promotion">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="container">
+        <div class="row justify-content-center text-nowrap overflow-auto py-2">
+            <div class="col-4 col-md-2 round-category">
+                <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=150&h=150&fit=crop" alt="Skin">
+                <span>Арьс арчилгаа</span>
+            </div>
+            <div class="col-4 col-md-2 round-category">
+                <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=150&h=150&fit=crop" alt="Makeup">
+                <span>Нүүр будалт</span>
+            </div>
+            <div class="col-4 col-md-2 round-category">
+                <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?w=150&h=150&fit=crop" alt="Hair">
+                <span>Үс арчилгаа</span>
+            </div>
+            <div class="col-4 col-md-2 round-category">
+                <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?w=150&h=150&fit=crop" alt="Body">
+                <span>Бие арчилгаа</span>
+            </div>
+            <div class="col-4 col-md-2 round-category">
+                <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=150&h=150&fit=crop" alt="Perfume">
+                <span>Сүрчиг</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Promotions -->
+    <section class="container mb-5">
+        <h4 class="section-title">Онцлох Брэндийн Урамшуулал</h4>
+        <div class="row">
+            <div class="col-6 col-md-4">
+                <div class="card product-card">
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=400&h=400&fit=crop" alt="Product">
+                    </div>
+                    <div class="card-body px-0">
+                        <p class="mb-1 text-muted small">MEDIHEAL</p>
+                        <h6 class="fw-bold">Madacassoside Essential Mask</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4">
+                <div class="card product-card">
+                    <div class="img-wrapper">
+                        <img src="This Affordable New Skincare Line Will Become The White T-Shirt Of Your Beauty Routine.jpg" alt="Product">
+                    </div>
+                    <div class="card-body px-0">
+                        <p class="mb-1 text-muted small">MEDIHEAL</p>
+                        <h6 class="fw-bold">Teatree Essential Mask</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 d-none d-md-block">
+                <div class="card product-card">
+                    <div class="img-wrapper">
+                        <img src="Skincare Bottle Mockup.jpg" alt="Product">
+                    </div>
+                    <div class="card-body px-0">
+                        <p class="mb-1 text-muted small">MEDIHEAL</p>
+                        <h6 class="fw-bold">Vitamide Brightening Mask</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Middle Promotional Banner -->
+    <section class="container mb-5">
+        <div class="middle-banner">
+            <div class="row align-items-center g-0">
+                <div class="col-md-6 p-5">
+                    <h5 class="text-uppercase tracking-widest mb-3" style="color: #6a1b9a;">Trending Now</h5>
+                    <h2 class="display-5 fw-bold mb-4">True Dimension Radiance Balm</h2>
+                    <p class="text-muted fs-5 mb-4">Нүүр будалтын хамгийн төгс төгсгөл. Таны арьсыг гэрэлтсэн, эрүүл харагдуулна.</p>
+                    <button class="btn btn-outline-dark rounded-pill px-4">Дэлгэрэнгүй</button>
+                </div>
+                <div class="col-md-6">
+                    <img src="https://images.unsplash.com/photo-1522338242992-e1a54906a8da?w=800&h=500&fit=crop" class="banner-img" alt="Banner Image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- High Rated Products -->
+    <section class="container mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="fw-bold m-0">Үнэлгээ өндөр бүтээгдэхүүнүүд</h4>
+            <a href="#" class="text-dark text-decoration-none small">Бүгдийг үзэх <i class="fa fa-chevron-right ms-1"></i></a>
+        </div>
+        <div class="row">
+            <div class="col-6 col-md-3">
+                <div class="card product-card">
+                    <div class="img-wrapper position-relative">
+                        <span class="position-absolute top-0 start-0 p-3 fw-bold fs-4 opacity-25">1</span>
+                        <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&h=400&fit=crop" alt="Product">
+                        <span class="badge-promo position-absolute bottom-0 start-0 m-3">Best Seller</span>
+                    </div>
+                    <div class="card-body px-0">
+                        <p class="mb-1 text-muted small">Mediheal</p>
+                        <h6 class="card-title mb-1">Collagen Essential Mask</h6>
+                        <p class="price">4,900₮</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card product-card">
+                    <div class="img-wrapper position-relative">
+                        <span class="position-absolute top-0 start-0 p-3 fw-bold fs-4 opacity-25">2</span>
+                        <img src="https://images.unsplash.com/photo-1617897903246-719242758050?w=400&h=400&fit=crop" alt="Product">
+                    </div>
+                    <div class="card-body px-0">
+                        <p class="mb-1 text-muted small">Round Lab</p>
+                        <h6 class="card-title mb-1">Aqua Marine Deep Serum</h6>
+                        <p class="price">44,900₮</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card product-card">
+                    <div class="img-wrapper position-relative">
+                        <span class="position-absolute top-0 start-0 p-3 fw-bold fs-4 opacity-25">3</span>
+                        <img src="product design.jpg" alt="Product">
+                    </div>
+                    <div class="card-body px-0">
+                        <p class="mb-1 text-muted small">Round Lab</p>
+                        <h6 class="card-title mb-1">Birch Juice Toner</h6>
+                        <p class="price">54,900₮</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card product-card">
+                    <div class="img-wrapper position-relative">
+                        <span class="position-absolute top-0 start-0 p-3 fw-bold fs-4 opacity-25">4</span>
+                        <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&h=400&fit=crop" alt="Product">
+                    </div>
+                    <div class="card-body px-0">
+                        <p class="mb-1 text-muted small">Innisfree</p>
+                        <h6 class="card-title mb-1">Green Tea Seed Cream</h6>
+                        <p class="price">62,000₮</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beauty Rituals Section -->
+    <section class="container mb-5">
+        <div class="rounded-4 p-5 d-flex justify-content-between align-items-center shadow-sm" style="background: linear-gradient(90deg, #fce4ec 0%, #fff0f5 100%);">
+            <div class="col-md-7">
+                <h3 class="fw-bold mb-3">MY BEAUTY RITUALS</h3>
+                <p class="text-muted fs-5 mb-4">Өөрийн арьсны төрөлд тохирсон төгс арчилгааг мэргэжлийн зөвлөхөөс аваарай.</p>
+                <button class="btn btn-dark rounded-pill px-4 py-2">ЦАГ АВАХ</button>
+            </div>
+            <div class="col-md-4 d-none d-md-block">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=300&h=200&fit=crop" class="img-fluid rounded-3" alt="Consultation">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <h5 class="fw-bold mb-4">CLOUD NINE</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Салбаруудын байршил</a></li>
+                        <li><a href="#">Бидний тухай</a></li>
+                        <li><a href="#">Үйлчилгээний нөхцөл</a></li>
+                        <li><a href="#">Нууцлалын бодлого</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="footer-title">Тусламж</div>
+                    <ul class="footer-links">
+                        <li><a href="#">Түгээмэл асуултууд</a></li>
+                        <li><a href="#">Хүргэлтийн нөхцөл</a></li>
+                        <li><a href="#">Буцаалтын нөхцөл</a></li>
+                        <li><a href="#">Төлбөрийн хэлбэрүүд</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="footer-title">Холбоо барих</div>
+                    <ul class="footer-links">
+                        <li><i class="fa fa-phone me-2"></i> +976 7700 0000</li>
+                        <li><i class="fa fa-envelope me-2"></i> info@cloudnine.mn</li>
+                        <li><i class="fa fa-location-dot me-2"></i> Улаанбаатар, Сүхбаатар дүүрэг</li>
+                    </ul>
+                    <div class="mt-4">
+                        <a href="#" class="text-dark me-3 fs-4"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-dark me-3 fs-4"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-dark fs-4"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-3 text-md-end mb-4">
+                    <div class="footer-title">Аппликейшн татах</div>
+                    <div class="app-badges d-inline-block text-start">
+                        <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Play Store">
+                    </div>
+                </div>
+            </div>
+            <hr class="my-5">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-muted small mb-0">© 2024 Cloud Nine Beauty. Бүх эрх хуулиар хамгаалагдсан.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="small mb-0">Powered by <strong class="text-danger">NEXTSTORE</strong></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

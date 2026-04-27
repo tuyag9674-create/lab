@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community - Register & Login</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #f4f7f6;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .auth-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh; 
+        }
+
+        .main-container {
+            display: flex;
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            min-height: 550px;
+        }
+
+        .left-panel {
+            flex: 1;
+            background: linear-gradient(rgba(44, 62, 80, 0.5), rgba(44, 62, 80, 0.5)), 
+                        url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: all 0.5s ease;
+        }
+
+        .right-panel {
+            flex: 1.2;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo-font {
+            font-family: 'Pacifico', cursive;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #95a5a6;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #edf2f7;
+            border-radius: 6px;
+            background: #f8fafc;
+            margin-bottom: 20px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .input-field:focus {
+            border-color: #95e1d3;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(149, 225, 211, 0.2);
+        }
+
+        .btn-primary {
+            background-color: #95e1d3;
+            color: white;
+            width: 100%;
+            padding: 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.2s, background 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            background-color: #82d1c2;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            border: 2px solid white;
+            padding: 10px 35px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: #2c3e50;
+        }
+
+        .hidden-form {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Auth Section -->
+    <div id="authSection" class="auth-bg">
+        <div class="main-container">
+            <!-- Dynamic Left Panel -->
+            <div class="left-panel" id="sidePanel">
+                <h1 class="logo-font" id="sideTitle">Sign Up</h1>
+                <p class="text-sm opacity-90 leading-relaxed mb-8" id="sideText">
+                    Please enter your details to sign up and be part of our great community.
+                </p>
+                <p class="text-xs font-medium uppercase tracking-widest opacity-80" id="sideLinkText">Already have an account?</p>
+                <button class="btn-outline" id="toggleAuthBtn" onclick="toggleAuth()">Sign In</button>
+            </div>
+
+            <!-- Right Panel (Forms) -->
+            <div class="right-panel">
+                <!-- Registration Form -->
+                <form id="signupForm" action="profile.html" method="GET" target="_blank">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800">Create Account</h2>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div class="input-group">
+                            <label>First Name</label>
+                            <input type="text" name="first_name" class="input-field" >
+                        </div>
+                        <div class="input-group">
+                            <label>Last Name</label>
+                            <input type="text" name="last_name" class="input-field" >
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Username</label>
+                        <input type="text" name="username" class="input-field">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" name="email" class="input-field" >
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" name="password" class="input-field" >
+                    </div>
+
+                    <button type="submit" class="btn-primary">Sign Up</button>
+                </form>
+
+                <!-- Login Form (GET Method + New Tab Redirect) -->
+                <form id="signinForm" class="hidden-form" action="lab.html" method="GET" target="_blank">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800">Welcome Back</h2>
+                    
+                    <div class="input-group">
+                        <label>Email or Username</label>
+                        <input type="text" name="login_user" class="input-field" >
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" name="login_password" class="input-field" >
+                    </div>
+
+                    <div class="flex items-center justify-between mb-6">
+                        <label class="flex items-center text-sm text-gray-600">
+                            <input type="checkbox" name="remember" class="mr-2"> Remember me
+                        </label>
+                        <a href="#" class="text-sm text-blue-500 hover:underline">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" id="signinBtn" class="btn-primary">Sign In</button>
+                    <p class="text-center text-xs text-gray-400 mt-4 italic">* Өгөгдөл GET хүсэлтээр lab.html рүү шинэ таб-д очих болно.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isLoginView = false;
+
+        function toggleAuth() {
+            const signupForm = document.getElementById('signupForm');
+            const signinForm = document.getElementById('signinForm');
+            const sideTitle = document.getElementById('sideTitle');
+            const sideText = document.getElementById('sideText');
+            const sideLinkText = document.getElementById('sideLinkText');
+            const toggleBtn = document.getElementById('toggleAuthBtn');
+
+            isLoginView = !isLoginView;
+
+            if (isLoginView) {
+                signupForm.classList.add('hidden-form');
+                signinForm.classList.remove('hidden-form');
+                sideTitle.innerText = "Sign In";
+                sideText.innerText = "Welcome back! Please enter your credentials to access your account.";
+                sideLinkText.innerText = "Don't have an account?";
+                toggleBtn.innerText = "Sign Up";
+            } else {
+                signupForm.classList.remove('hidden-form');
+                signinForm.classList.add('hidden-form');
+                sideTitle.innerText = "Sign Up";
+                sideText.innerText = "Please enter your details to sign up and be part of our great community.";
+                sideLinkText.innerText = "Already have an account?";
+                toggleBtn.innerText = "Sign In";
+            }
+        }
+    </script>
+</body>
+</html>

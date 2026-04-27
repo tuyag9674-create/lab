@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="mn"> <!-- mongol hel deer -->
+<head>
+    <meta charset="UTF-8"> <!-- temdegtuudiig zuv haruulah -->
+    <title>Interactive Desktop Layout</title>
+    <style>
+        /* yrunhii tohirgoo */
+        * {
+            box-sizing: border-box; /* zaig hemjeend ni bagtaaj tootsoh */
+            margin: 0; /* gadna taliin zaig ustgah */
+            padding: 0; /* dotor taliin zaig ustgah */
+            font-family: Arial, sans-serif;
+        }
+
+        body, html {
+            height: 100%; /* delgetsiin undriig buren ashiglah */
+            overflow: hidden; /* dooshoo guilgeh (scroll) ustgah */
+        }
+
+        body {
+            background-color: rgb(0, 0, 0); /* ar taliin baran ungi */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        .container {
+            width: 1200px; /* huudasnii orgoniig 1200px togtooh */
+            height: 95vh; /* delgetsiin undriin 95%-d bagtaah */
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* deed tses */
+        nav {
+            background-color: rgb(55, 5, 102); /* tsesnii ungi */
+            height: 10%; /* niit undriin 10% */
+            display: flex; /* dotorh tovchnuudiig zergtsuuleh */
+            justify-content: space-around; /* tovchnuudiig jigd taraah */
+            align-items: center;
+            padding: 0 15px;
+        }
+
+        nav button {
+            padding: 10px 30px; 
+            cursor: pointer; /* hulgana ochihod garnii durs garah */
+            background-color: rgb(163, 99, 224); /* tovchnii ungi */
+            border: 1px solid #000; /* button huree */
+            color: white;
+            font-weight: bold;
+        }
+
+        nav button:hover {
+            background-color: rgb(180, 120, 255); /* hulgana ochihod ungu uurchlugduh */
+        }
+
+        /* sidebar bolon aguulga */
+        .wrapper {
+            display: flex; /* sidebar bolon main-iig zergtsuulj haruulah */
+            gap: 10px; /* 2 hesgiin hoorond 10px zai avah */
+            height: 90%; /* uldsen 90% undur */
+        }
+
+        /* hajuugiin heseg - sidebar */
+        aside {
+            background-color: rgb(19, 4, 102);
+            width: 320px; /* urguniig baga zereg bagasgav */
+            padding: 20px; /* dotor taldaa zai avah */
+            display: flex;
+            flex-direction: column;
+            text-align: center; 
+        }
+
+        .profile-box {
+            background-color: #040b52;
+            height: 250px; /* zurgiin undriig bagasgav */
+            margin-bottom: 15px;
+            color: white;
+            border: 1px solid #333;
+            overflow: hidden; /* zurgiig hairtsagnaas gargahgui */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* zurgiig hairtsagnd taaruulj ogtlono */
+        }
+
+        .info-container {
+            text-align: left; /* medeeleliig zuun tald oruulah */
+            color: white;
+            flex-grow: 1;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .info-label {
+            color: #aaa;
+            font-weight: bold;
+        }
+
+        /* undsen heseg */
+        main {
+            flex-grow: 1; /* uldsen urguniig buren ezleh */
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .content-box {
+            background-color: #2e165b;
+            flex-grow: 1; /* uldsen undriig ezleh */
+            display: flex; /* flex golluulah */
+            align-items: center; /* text-iig bosoo golluulah */
+            justify-content: center; /* text-iig hundlun golluulah */
+            font-size: 30px; /* usgiin hemjee */
+            font-weight: bold;
+            color: white;
+            text-align: center;
+            padding: 0; /* map oruulahyd padding-iig 0 bolgov */
+            overflow: hidden;
+        }
+
+        /* map iframe style */
+        .content-box iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* hul heseg */
+        footer {
+            background-color: #1f032b;
+            height: 60px; /* fixed undur */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- tsesnii heseg -->
+        <nav>
+            <button onclick="changeContent('text', '')">Нүүр хуудас</button>
+            <button onclick="changeContent('text', '')">Зургууд</button>
+            <button onclick="changeContent('text', '')">Бичлэгнүүд</button>
+            <button onclick="changeContent('map', '')">Газрын зураг</button>
+        </nav>
+
+        <div class="wrapper">
+            <!-- hajuu taliin profile heseg -->
+            <aside>
+                <div class="profile-box">
+                    <img src="c:\Users\tuyag\Downloads\Phone Link\photo1 (3).jpg" alt="Профайл зураг" onerror="this.src='https://via.placeholder.com/300x400?text=Profile+Photo'">
+                </div>
+                <h3 style="color: white; margin-bottom: 10px; font-size: 18px;">Хувийн мэдээлэл</h3>
+                
+                <div class="info-container">
+                    <div class="info-item">
+                        <span class="info-label">Нэр:</span>
+                        <span>Гэрэлтуяа</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Нас:</span>
+                        <span>18</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Мэргэжил:</span>
+                        <span>Software developer</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Утас:</span>
+                        <span>88918097</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- baruun taliin aguulga bolon hul heseg -->
+            <main>
+                <div class="content-box" id="main-content">АГУУЛГА</div>
+                <footer>Гэрийн хаяг</footer>
+            </main>
+        </div>
+    </div>
+
+    <!-- JavaScript хэсэг -->
+    <script>
+        function changeContent(type, data) {
+            const contentBox = document.getElementById('main-content');
+            
+            if (type === 'map') {
+                // Google Maps-ийн жишээ (Улаанбаатар хот)
+                contentBox.innerHTML = `<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d85573.08053641151!2d106.84073383020942!3d47.91386766487192!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3dca915106197603%3A0x6b801734f2a71d60!2sUlaanbaatar!5e0!3m2!1sen!2smn!4v1710000000000!5m2!1sen!2smn" allowfullscreen="" loading="lazy"></iframe>`;
+            } else {
+                contentBox.innerHTML = data;
+            }
+        }
+    </script>
+</body>
+</html>

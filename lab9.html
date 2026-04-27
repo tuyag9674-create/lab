@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шагай Уралдаан PRO - Lab 9</title>
+    <style>
+        
+        /* Ерөнхий хуудасны загвар: бараан өнгө, неон гэрэлтэй эффект */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0a0a0c; /* Хар саарал дэвсгэр */
+            color: #ffffff;             /* Цагаан үсэг */
+            margin: 0;
+            padding: 20px;
+            text-align: center;          /* Бүх зүйлийг голлуулна */
+        }
+
+        /* Гарчигны загвар */
+        .main-title {
+            font-size: 40px;
+            font-weight: 900;
+            margin-top: 20px;
+            letter-spacing: 8px;         /* үсэг хоорондын зай */
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.5); /* гэрэлтэх сүүдэр */
+            text-transform: uppercase;    /* БҮХ ҮСЭГ ТОМ */
+        }
+
+        /* Шагайнуудыг харуулах хэсгийн контейнер */
+        .shagai-display {
+            display: flex;
+            justify-content: center;      /* хүүхдүүдээ голлуулна */
+            gap: 30px;                   /* хоёр хайрцагны хооронд 30px зай */
+            margin: 30px 0;
+        }
+
+        /* Нэг тоглогчийн хайрцагны загвар */
+        .player-box {
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            background: linear-gradient(145deg, #1e1e22, #141416); /* гялалзсан градиент */
+            padding: 20px;
+            width: 220px;
+            border-radius: 20px;          /* булцгар ирмэг */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s;   /* хөөрөх анимац */
+        }
+
+        /* Идэвхтэй (ялагч) тоглогчийн хүрээ ногоон гэрэлтэй */
+        .player-box.active {
+            border-color: #4ade80;
+            box-shadow: 0 0 20px rgba(74, 222, 128, 0.2);
+        }
+
+        /* Тоглогчийн нэрний загвар */
+        .player-name {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            color: #888;
+        }
+
+        /* Шагайнуудын дүрсний хэсэг */
+        .shagai-icons {
+            font-size: 36px;
+            letter-spacing: 8px;   /* дүрс бүрийн хооронд зай */
+            min-height: 44px;
+        }
+
+        /* Уралдааны замын гол контейнер */
+        .track-container {
+            margin: 40px auto;
+            width: 95%;
+            max-width: 1000px;
+        }
+
+        /* Уралдааны зам (хоёр эгнээтэй) */
+        .track {
+            background-color: #141416;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            position: relative;      /* доторх морьдыг absolute байрлуулахын тулд */
+            height: 240px;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        /* Нэг эгнээ (lane) */
+        .lane {
+            height: 120px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1); /* тасархай зураас */
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Морьны дүрсний загвар (absolute байрлалтай) */
+        .horse {
+            position: absolute;
+            left: 20px;              /* анхны байрлал */
+            font-size: 60px;
+            transition: left 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); /* үсрэнгүй хөдөлгөөн */
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.3));
+        }
+
+        /* Барианы шугам (баруун талд) */
+        .finish-line {
+            position: absolute;
+            right: 40px;
+            top: 0;
+            bottom: 0;
+            width: 20px;
+            background: repeating-linear-gradient(
+                45deg,
+                #222,
+                #222 10px,
+                #444 10px,
+                #444 20px
+            );
+            border-left: 2px solid #4ade80; /* ногоон зах */
+        }
+
+        /* Том товчлуур */
+        .roll-btn {
+            background: #ffffff;
+            color: #000000;
+            border: none;
+            padding: 18px 60px;
+            font-size: 20px;
+            font-weight: 900;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 20px rgba(255,255,255,0.1);
+        }
+
+        /* Товчлуур дээр хулгана аваачихад */
+        .roll-btn:hover {
+            transform: translateY(-3px);   /* дээш хөдөлнө */
+            box-shadow: 0 15px 30px rgba(255,255,255,0.2);
+            background: #4ade80;           /* ногоон болно */
+        }
+
+        /* Товчлуур дарахад */
+        .roll-btn:active {
+            transform: translateY(0);       /* буцаж сууна */
+        }
+
+        /* Доод хэсгийн footer */
+        .footer {
+            margin-top: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.5;
+        }
+
+        /* Footer-ийн зүүн хэсэг */
+        .footer-left {
+            font-weight: bold;
+            font-size: 24px;
+            letter-spacing: -1px;
+        }
+
+        /* Үр дүнгийн текст */
+        #result-text {
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            height: 35px;
+            color: #4ade80;
+            text-shadow: 0 0 20px rgba(74, 222, 128, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Гарчиг -->
+    <div class="main-title">ДАСГАЛ АЖИЛ</div>
+
+    <!-- Шагайн дүрс харуулах хэсэг -->
+    <div class="shagai-display">
+        <!-- ТОГЛОГЧ 1-ИЙН ХАЙРЦАГ -->
+        <div class="player-box" id="box1">
+            <div class="player-name">PLAYER 01</div>
+            <div id="p1-shagai" class="shagai-icons">🐎🐎🐎🐎</div> <!-- анх 4 морь -->
+        </div>
+        <!-- ТОГЛОГЧ 2-ИЙН ХАЙРЦАГ -->
+        <div class="player-box" id="box2">
+            <div class="player-name">PLAYER 02</div>
+            <div id="p2-shagai" class="shagai-icons">🐎🐎🐎🐎</div>
+        </div>
+    </div>
+
+    <!-- Үр дүнгийн мэдээлэл (хэн хэдэн морь шидсэн, ялагч) -->
+    <div id="result-text">Ready to Race?</div>
+
+    <!-- Уралдааны зам -->
+    <div class="track-container">
+        <div class="track">
+            <!-- Барианы шугам (баруун талд) -->
+            <div class="finish-line"></div>
+            <!-- Тоглогч 1-ийн эгнээ -->
+            <div class="lane">
+                <div id="horse1" class="horse">🐎</div> <!-- Тоглогч 1-ийн морь -->
+            </div>
+            <!-- Тоглогч 2-ийн эгнээ (доод талын зураасгүй) -->
+            <div class="lane" style="border-bottom: none;">
+                <div id="horse2" class="horse">🐎</div> <!-- Тоглогч 2-ийн морь -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Үндсэн товчлуур (шагай шидэх / дахин эхлэх) -->
+    <div class="btn-container">
+        <button class="roll-btn" id="main-btn" onclick="startRace()">Шагай орхих</button>
+    </div>
+
+    <!-- Доод хэсэг (хуудасны мэдээлэл) -->
+    <div class="footer">
+        <div class="footer-right">PAGE 4</div>
+    </div>
+
+    <script>
+        // ХУВЬСАГЧИД (ӨГӨГДӨЛ ХАДГАЛАХ)
+        
+        // Шагайн 4 талын дүрс (хонь, ямаа, морь, үхэр)
+        // Индекс: 0="🐏", 1="🐐", 2="🐎", 3="🐄"
+        var types = ["🐏", "🐐", "🐎", "🐄"];
+        
+        // Морьдын зүүн талын байрлал (пикселээр)
+        // Анхны байрлал: зүүн талаас 20px зайд
+        var pos1 = 20;   // Тоглогч 1-ийн морины байрлал
+        var pos2 = 20;   // Тоглогч 2-ийн морины байрлал
+        
+        // Тоглоом дууссан эсэх (true бол дахин эхлэх горимд шилжинэ)
+        var isGameOver = false;
+
+        // ҮНДСЭН ФУНКЦ: ШАГАЙ ШИДЭХ / УРАЛДАХ 
+        
+        // Үндсэн функц: товч дархад дуудагдана
+        function startRace() {
+            // Хэрэв тоглоом дууссан бол хуудсыг дахин ачаална (шинэ тоглолт)
+            // Энэ нь бүх утгыг анхны төлөвт буцаах хялбар арга юм
+            if (isGameOver) {
+                location.reload();
+                return;
+            }
+
+            // =========  ТОГЛОГЧ 1 - 4 шагай шиднэ =========
+            var m1 = 0;               // морьны тоолуур (🐎 хэдэн удаа орсныг тоолно)
+            var res1 = "";            // 4 шагайн дүрсний мөр (жишээ: "🐎🐏🐐🐎")
+            
+            // 4 удаа давтах (4 шагай)
+            for (var i = 0; i < 4; i++) {
+                var r = Math.floor(Math.random() * 4);  // 0-3 хооронд санамсаргүй тоо
+                res1 += types[r];     // дүрс нэмэх
+                if (r === 2) m1++;    // индекс 2 бол морь (types[2] = "🐎")
+            }
+            // Шидсэн шагайнуудыг дэлгэцэнд харуулах
+            document.getElementById("p1-shagai").innerText = res1;
+
+            // ========= 2) ТОГЛОГЧ 2 - 4 шагай шиднэ =========
+            var m2 = 0;               // морьны тоолуур
+            var res2 = "";            // 4 шагайн дүрсний мөр
+                
+            for (var j = 0; j < 4; j++) {
+                var r2 = Math.floor(Math.random() * 4);
+                res2 += types[r2];
+                if (r2 === 2) m2++;
+            }                               
+            document.getElementById("p2-shagai").innerText = res2;
+
+            // ========= 3) МОРЬДЫГ ХӨДӨЛГӨӨ =========
+            // Нэг морь 70 пиксел урагшилна
+            // Жишээ: хэрэв m1=2 бол pos1 = 20 + (2*70) = 160px
+            pos1 += (m1 * 70);
+            pos2 += (m2 * 70);
+
+            // Морьны HTML элементийн left шинж чанарыг шинэчлэх
+            // Ингэснээр морьд дэлгэц дээр хөдөлсөн харагдана
+            document.getElementById("horse1").style.left = pos1 + "px";
+            document.getElementById("horse2").style.left = pos2 + "px";
+
+            // ========= 4) ДЭЛГЭЦЭНД МЭДЭЭЛЭЛ ХАРУУЛАХ =========
+            // Хэдэн морь гарсныг харуулах
+            updateStatus(m1, m2);
+            
+            // ========= 5) ЯЛАГЧ ЭСЭХИЙГ ШАЛГАХ =========
+            checkWinner();
+        }
+
+        // -------------------- 3.3. ТУСЛАХ ФУНКЦУУД --------------------
+        
+        // Мэдээллийн текстийг шинэчлэх функц
+        // Жишээ: "Т1: 2 морь | Т2: 1 морь"
+        function updateStatus(m1, m2) {
+            var msg = "Т1: " + m1 + " морь | Т2: " + m2 + " морь";
+            document.getElementById("result-text").innerText = msg;
+            document.getElementById("result-text").style.color = "#ffffff";  // цагаан өнгөөр
+        }
+
+        // Ялагч шалгах функц
+        function checkWinner() {
+            // Замын нийт өргөн - 120px (барианы шугамаас өмнөх хязгаар)
+            // .track элементийн өргөнөөс 120px-ийг хасна
+            // Учир нь барианы шугам баруун талд 40px зайд, морь 80px өргөнтэй
+            var limit = document.querySelector(".track").offsetWidth - 120;
+
+            // Хэрэв аль нэг морь хязгаарт хүрсэн эсвэл давсан бол
+            if (pos1 >= limit || pos2 >= limit) {
+                isGameOver = true;   // тоглоом дууслаа (цаашид шидэх боломжгүй)
+                
+                // Хэн түрүүлсэн тодорхойлох
+                // Хэрэв pos1 >= limit бол Тоглогч 1, үгүй бол Тоглогч 2
+                var winner = pos1 >= limit ? "ТОГЛОГЧ 1" : "ТОГЛОГЧ 2";
+                
+                // Ялагчийн мэдээлэл харуулах (ногоон өнгөтэй, цомын дүрстэй)
+                document.getElementById("result-text").innerText = winner + " ТҮРҮҮЛЛЭЭ! 🏆";
+                document.getElementById("result-text").style.color = "#4ade80";
+                
+                // Товчлуурын текстийг "Дахин эхлэх" болгох
+                // Хэрэглэгч дарахад хуудас сэргээгдэнэ
+                document.getElementById("main-btn").innerText = "Дахин эхлэх";
+            }
+        }
+        
+    </script>
+</body>
+</html>

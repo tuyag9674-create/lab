@@ -1,0 +1,292 @@
+<!DOCTYPE html> 
+<html lang="mn"> <!-- Хэл: Монгол -->
+
+<head>
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+
+<style> /* CSS эхэлж байна */
+
+*{ /* Бүх элементэд үйлчлэх үндсэн тохиргоо */
+box-sizing:border-box; /* Padding border хэмжээнд орно */
+margin:0; /* Гаднах зай 0 */
+padding:0; /* Дотор зай 0 */
+font-family:sans-serif; /* Үсгийн фонт */
+}
+
+body{ /* Хуудасны үндсэн стиль */
+background-color:#000; /* Хар background */
+padding:10px; /* Бүх талаараа 10px зай */
+}
+
+.container{ /* Grid layout контейнер */
+display:grid;
+background-color:#ca2626; /* Хар background */
+gap:10px;
+grid-template-areas:
+"header"
+"sidebar"
+"main"
+"footer"; /* Элементүүдийн байрлал */
+}
+
+header{ /* Header хэсэг */
+grid-area:header;
+background-color:#1b0556;
+padding:15px;
+display:flex;
+flex-wrap:wrap;
+justify-content:space-around;
+gap:10px;
+}
+
+.nav-item{ /* Navigation товчнууд */
+background-color:#fffcff;
+padding:10px 20px;
+text-align:center;
+min-width:120px;
+box-shadow:2px 2px 5px rgba(255,255,255,0.2);
+font-size:14px;
+cursor:pointer;
+color:#000;
+font-weight:bold;
+}
+
+.nav-item:hover{ /* Hover эффект */
+background-color:#a976e9;
+color:white;
+}
+
+.sidebar{ /* Sidebar хэсэг */
+grid-area:sidebar;
+background-color:#2a044b;
+padding:20px;
+text-align:center;
+color:white;
+}
+
+.profile-pic-container{ /* Профайл зураг контейнер */
+background-color:#5d5d5d;
+width:150px;
+height:150px;
+margin:0 auto 15px;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+border:3px solid #613399;
+border-radius:5px;
+}
+
+.profile-pic-container img{ /* Зураг тохиргоо */
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.info-details{ /* Хувийн мэдээлэл хэсэг */
+margin-top:15px;
+text-align:left;
+font-size:14px;
+line-height:1.6;
+}
+
+.info-details p{ /* Мэдээлэл мөр бүр */
+margin-bottom:8px;
+border-bottom:1px solid rgba(255,255,255,0.2);
+padding-bottom:4px;
+}
+
+.info-details span{ /* Гарчиг текст */
+font-weight:bold;
+display:block;
+color:#a976e9;
+font-size:12px;
+}
+
+.main-content{ /* Main хэсэг */
+grid-area:main;
+background-color:#613399;
+min-height:400px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+padding:20px;
+color:white;
+}
+
+.gallery-grid{ /* Зургийн сетка */
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+width:100%;
+max-width:800px;
+}
+
+.gallery-item{ /* Зургийн item */
+width:100%;
+aspect-ratio:1/1;
+border:2px solid white;
+overflow:hidden;
+background:#2a044b;
+    }
+
+.gallery-item img{ /* Зураг */
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.video-container{ /* Видео контейнер */
+width:100%;
+max-width:500px;
+aspect-ratio:9/16;
+background:#000;
+border:1px solid white;
+overflow:hidden;
+}
+
+.video-container video{ /* Видео */
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.map-container{ /* Газрын зураг контейнер */
+width:100%;
+height:100%;
+min-height:350px;
+}
+
+footer{ /* Footer хэсэг */
+grid-area:footer;
+background-color:#440962;
+padding:20px;
+text-align:center;
+font-size:18px;
+font-weight:bold;
+color:white;
+}
+
+@media(max-width:600px){ /* Tablet дэлгэц */
+.container{
+    
+background-color:#eb76d5; /* Хар background */
+grid-template-columns:1fr 1fr;
+grid-template-areas:
+"header header"
+"sidebar main"
+"footer footer";
+}
+}   
+@media(min-width:600px){ /* Tablet дэлгэц */
+.container{
+    
+background-color:#beb1f2; /* Хар background */
+grid-template-columns:1fr 1fr;
+grid-template-areas:
+"header header"
+"sidebar main"
+"footer footer";
+}
+}
+
+@media(min-width:1000px){ /* Desktop дэлгэц */
+.container{
+background-color:#000000; /* Хар background */
+grid-template-columns:280px 1fr;
+grid-template-rows:auto 1fr auto;
+grid-template-areas:
+"header header"
+"sidebar main"
+"sidebar footer";
+height:calc(100vh - 20px);
+}
+
+.profile-pic-container{
+width:180px;
+height:200px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container"> <!-- Бүх layout container -->
+
+<header> <!-- Navigation menu -->
+<div class="nav-item" onclick="changeContent('home')">Нүүр хуудас</div>
+<div class="nav-item" onclick="changeContent('gallery')">Зургууд</div>
+<div class="nav-item" onclick="changeContent('Videos')">Бичлэгнүүд</div>
+<div class="nav-item" onclick="changeContent('map')">Газрын зураг</div>
+</header>
+
+<section class="sidebar"> <!-- Хувийн мэдээллийн хэсэг -->
+<div class="profile-pic-container">
+<img src="blue photo.jpg" alt="Profile Picture"> <!-- Хэрэглэгчийн зураг -->
+</div>
+<h3>Хувийн мэдээлэл</h3>
+<div class="info-details">
+<p><span>Овог Нэр:</span> Гэрэлтуяа</p>
+<p><span>Мэргэжил:</span> Software developer</p>
+<p><span>Утас:</span> +976 88918097</p>
+<p><span>И-мэйл:</span> tuyag9674@gmail.com</p>
+</div>
+</section>
+
+<main class="main-content" id="display-area"> <!-- Content солигдох хэсэг -->
+<h1>Тавтай морилно уу</h1>
+<p style="margin-top:10px;">Дээрх цэснээс сонголт хийнэ үү.</p>
+</main>
+
+<footer> <!-- Footer хэсэг -->
+Улаанбаатар хот, Сүхбаатар дүүрэг
+</footer>
+
+</div>
+
+<script> // JavaScript эхэлж байна
+
+function changeContent(type){ // Menu дарахад content солих функц
+const area=document.getElementById('display-area'); // Main content элемент авах
+
+setTimeout(()=>{ // 0.3 секундийн дараа content солих
+if(type==='gallery'){ // Gallery сонгогдвол
+area.innerHTML=`
+<h2 style="margin-bottom:15px;">Миний зургууд</h2>
+<div class="gallery-grid">
+<div class="gallery-item"><img src="butterfly.jpg" alt="Зураг 1"></div>
+<div class="gallery-item"><img src="dark photo.jpg" alt="Зураг 2"></div>
+</div>
+`;
+}
+else if(type==='Videos'){ // Видео хэсэг
+area.innerHTML=`
+<h2 style="margin-bottom:15px;">Бичлэг үзэх</h2>
+<div class="video-container">
+<video controls autoplay muted loop>
+<source src="videoplayback.mp4" type="video/mp4">
+</video>
+</div>
+`;
+}
+else if(type==='map'){ // Google map
+area.innerHTML=`
+<h2 style="margin-bottom:15px;">Байршил</h2>
+<div class="map-container">
+<iframe width="100%" height="100%" src="https://www.google.com/maps/embed?..."></iframe>
+</div>
+`;
+}
+else if(type==='home'){ // Home page
+area.innerHTML="<h1>Нүүр хуудас</h1><p style='margin-top:10px;'>Тавтай морил!</p>";
+}
+},300);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lab 8</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .highlight { background-color: #fef08a; padding: 2px 4px; border-radius: 4px; }
+        .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; background: white; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 p-4 md:p-8">
+
+    <div class="max-w-3xl mx-auto">
+        <header class="mb-8 text-center">
+            <h1 id="main-title" class="text-3xl font-bold text-green-600">DOM Элемент</h1>
+            <p class="text-gray-600 mt-2">Веб Хөгжүүлэлт</p>
+        </header>
+
+        <!-- 1. DOM Элемент хайх -->
+        <section class="card shadow-sm">
+            <h2 class="text-xl font-semibold mb-4 border-b pb-2">01. DOM Элемент Хайх</h2>
+            <div class="space-y-4">
+                <div id="test-id" class="p-2 border rounded">Энэ бол ID-аар хайх элемент</div>
+                <div class="test-class p-2 border rounded bg-blue-50">Энэ бол Классаар хайх элемент 1</div>
+                <div class="test-class p-2 border rounded bg-blue-50">Энэ бол Классаар хайх элемент 2</div>
+                
+                <button onclick="findAndHighlight()" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition">
+                    Хайлт хийж тодруулах
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. DOM Элемент өөрчлөх -->
+        <section class="card shadow-sm">
+            <h2 class="text-xl font-semibold mb-4 border-b pb-2">02. DOM Элемент Өөрчлөх</h2>
+            <div id="change-target" class="p-4 bg-gray-100 rounded mb-4 text-center">
+                Анхны текст энд байна.
+            </div>
+            <div class="flex gap-2">
+                <button onclick="changeHTML()" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">innerHTML ашиглах</button>
+                <button onclick="changeText()" class="bg-teal-500 text-white px-4 py-2 rounded hover:bg-teal-600">innerText ашиглах</button>
+                <button onclick="changeStyle()" class="bg-orange-500 text-white px-4 py-2 rounded hover:bg-orange-600">Атрибут/Style өөрчлөх</button>
+            </div>
+        </section>
+
+        <!-- 3. DOM Элемент үүсгэх -->
+        <section class="card shadow-sm">
+            <h2 class="text-xl font-semibold mb-4 border-b pb-2">03. DOM Элемент Үүсгэх</h2>
+            <div id="container" class="min-h-[50px] p-2 border-2 border-dashed border-gray-300 rounded mb-4 flex flex-wrap gap-2">
+                <!-- Шинэ элементүүд энд нэмэгдэнэ -->
+            </div>
+            <button onclick="createNewElement()" class="bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-600">Шинэ элемент нэмэх</button>
+        </section>
+
+        <!-- 4. DOM Элемент устгах -->
+        <section class="card shadow-sm">
+            <h2 class="text-xl font-semibold mb-4 border-b pb-2">04. DOM Элемент Устгах</h2>
+            <div id="delete-list" class="space-y-2 mb-4">
+                <div class="flex justify-between items-center p-2 bg-red-50 border border-red-100 rounded">
+                    <span>Устгаж болох зүйл 1</span>
+                    <button onclick="removeThis(this)" class="text-red-500 font-bold px-2">X</button>
+                </div>
+                <div class="flex justify-between items-center p-2 bg-red-50 border border-red-100 rounded">
+                    <span>Устгаж болох зүйл 2</span>
+                    <button onclick="removeThis(this)" class="text-red-500 font-bold px-2">X</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // --- 01. ЭЛЕМЕНТ ХАЙХ ---
+        function findAndHighlight() {
+            // ID-аар хайх
+            const elById = document.getElementById('test-id');
+            elById.style.borderColor = '#3b82f6';
+            elById.style.borderWidth = '2px';
+
+            // Классаар хайх (HTML Collection буцаана)
+            const elsByClass = document.getElementsByClassName('test-class');
+            for(let el of elsByClass) {
+                el.classList.add('highlight');
+            }
+
+            console.log("ID-аар олдсон:", elById);
+            console.log("Классаар олдсон жагсаалт:", elsByClass);
+        }
+
+        // --- 02. ЭЛЕМЕНТ ӨӨРЧЛӨХ ---
+        function changeHTML() {
+            const target = document.getElementById('change-target');
+            // innerHTML нь HTML тагуудыг хөрвүүлж оруулдаг
+            target.innerHTML = "<h3 class='text-lg font-bold text-blue-600'>Энэ бол innerHTML-ээр оруулсан гарчиг</h3>";
+        }
+
+        function changeText() {
+            const target = document.getElementById('change-target');
+            // innerText нь бүх зүйлийг цэвэр текст (string) гэж үзнэ
+            target.innerText = "<h3>Энэ бол innerText-ээр оруулсан текст (таг нь харагдана)</h3>";
+        }
+
+        function changeStyle() {
+            const target = document.getElementById('change-target');
+            // Inline style өөрчлөх
+            target.style.backgroundColor = '#10b981';
+            target.style.color = 'white';
+            target.style.borderRadius = '20px';
+            // Атрибут өөрчлөх
+            target.setAttribute('title', 'Өөрчлөгдсөн элемент');
+        }
+
+        // --- 03. ЭЛЕМЕНТ ҮҮСГЭХ ---
+        function createNewElement() {
+            const container = document.getElementById('container');
+            
+            // 1. Элемент үүсгэх
+            const newDiv = document.createElement('div');
+            
+            // 2. Агуулга болон загвар нэмэх
+            newDiv.innerText = "Шинэ " + (container.children.length + 1);
+            newDiv.className = "bg-purple-100 text-purple-700 px-3 py-1 rounded-full border border-purple-200 animate-bounce";
+            
+            // 3. DOM-д нэмэх
+            container.appendChild(newDiv);
+        }
+
+        // --- 04. ЭЛЕМЕНТ УСТГАХ ---
+        function removeThis(btn) {
+            // Эцэг элементийг нь олж устгах
+            const item = btn.parentElement;
+            item.remove();
+        }
+    </script>
+</body>
+</html>
