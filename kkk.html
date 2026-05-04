@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development - Lab 11</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #00ff88;
+            --bg-color: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --text-color: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: #111;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        h1 { margin: 0; font-size: 1.5rem; letter-spacing: 2px; }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .upload-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        h2 { color: var(--primary-color); font-size: 1.1rem; margin-top: 0; }
+
+        input[type="file"] {
+            margin: 15px 0;
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        /* Preview Sections */
+        .preview-area {
+            margin-top: 15px;
+            min-height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        #imageOutput {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        /* Excel Table Style */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #ddd;
+            font-size: 0.85rem;
+        }
+
+        th, td {
+            border: 1px solid #444;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th { background-color: var(--primary-color); color: #000; }
+
+        tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 0.8rem;
+            color: #666;
+            background: #111;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>FileReader() <span style="color: var(--primary-color);">LAB-11</span></h1>
+    </header>
+
+    <div class="main-content">
+        <div class="upload-card">
+            <h2>Зураг Харуулах</h2>
+            <input type="file" id="imageInput" accept="image/*">
+            <div class="preview-area" id="imageBox">
+                <p id="imgPlaceholder">Зураг сонгоно уу...</p>
+                <img id="imageOutput" src="">
+            </div>
+        </div>
+
+        <div class="upload-card">
+            <h2>Excel Өгөгдөл</h2>
+            <input type="file" id="excelInput" accept=".xlsx, .xls">
+            <div class="preview-area" id="tableBox">
+                <p id="excelPlaceholder">Excel файл сонгоно уу...</p>
+                <div id="tableOutput"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        IO INSTITUTE OF MONGOLIA | UFE
+    </footer>
+</div>
+
+<script>
+    // --- ЗУРАГ УНШИХ ---
+    const imageInput = document.getElementById('imageInput');
+    const imageOutput = document.getElementById('imageOutput');
+    const imgPlaceholder = document.getElementById('imgPlaceholder');
+
+    imageInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                imageOutput.src = event.target.result;
+                imageOutput.style.display = 'block';
+                imgPlaceholder.style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // --- EXCEL УНШИХ ---
+    const excelInput = document.getElementById('excelInput');
+    const tableOutput = document.getElementById('tableOutput');
+    const excelPlaceholder = document.getElementById('excelPlaceholder');
+
+    excelInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const data = new Uint8Array(event.target.result);
+                const workbook = XLSX.read(data, { type: 'array' });
+                const sheetName = workbook.SheetNames[0];
+                const worksheet = workbook.Sheets[sheetName];
+                
+                // HTML Хүснэгт болгох
+                const htmlTable = XLSX.utils.sheet_to_html(worksheet);
+                tableOutput.innerHTML = htmlTable;
+                excelPlaceholder.style.display = 'none';
+            };
+            reader.readAsArrayBuffer(file);
+        }
+    });
+</script>
+
+</body>
+</html>
